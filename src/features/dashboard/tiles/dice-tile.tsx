@@ -1,15 +1,18 @@
+import { useAtomValue, useSetAtom } from "jotai";
 import { Dices, RotateCcw } from "lucide-react";
 import { useState } from "react";
-import { useAppStore } from "@/app/store";
+import { Tile } from "@/features/dashboard/tiles/tile";
+import { diceAtom, resetDiceAtom, rollDiceAtom, selectedDateAtom } from "@/services/store";
 import { cn } from "@/shared/lib/utils";
 import { DICE_SIDES, diceMessage } from "@/shared/model/dice";
 import { Button, Dialog, Empty } from "@/shared/ui/kit";
-import { Tile } from "@/features/dashboard/tiles/tile";
 
 export function DiceTile() {
-  const { state, rollDice, resetDice } = useAppStore();
-  const date = state.selectedDate;
-  const result = state.dice[date];
+  const date = useAtomValue(selectedDateAtom);
+  const dice = useAtomValue(diceAtom);
+  const rollDice = useSetAtom(rollDiceAtom);
+  const resetDice = useSetAtom(resetDiceAtom);
+  const result = dice[date];
 
   const [rolling, setRolling] = useState(false);
   const [displayValue, setDisplayValue] = useState<number | null>(null);
@@ -29,7 +32,7 @@ export function DiceTile() {
       } else {
         setDisplayValue(null);
         setRolling(false);
-        rollDice(date, value);
+        rollDice({ date, value });
       }
     };
     tick();

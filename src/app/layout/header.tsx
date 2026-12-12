@@ -1,14 +1,15 @@
+import { useAtomValue } from "jotai";
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
-import { useAppStore } from "@/app/store";
 import { DatePicker } from "@/features/calendar/date-picker";
-import { Avatar } from "@/shared/ui/kit";
 import { ProfileDialog } from "@/services/profile/profile-dialog";
+import { profileAtom } from "@/services/store";
+import { Avatar } from "@/shared/ui/kit";
 
 export function Header() {
-  const { state } = useAppStore();
+  const profile = useAtomValue(profileAtom);
   const [profileOpen, setProfileOpen] = useState(false);
-  const name = state.profile?.name?.trim();
+  const name = profile?.name?.trim();
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/50 bg-white/50 backdrop-blur-xl">

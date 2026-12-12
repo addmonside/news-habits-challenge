@@ -50,20 +50,3 @@ export interface HoroscopeEntry {
   text: string;
   signId: string;
 }
-
-/** Всё, что сохраняется в localStorage после перезагрузки. */
-export interface AppState {
-  version: 1;
-  profile: Profile | null;
-  /** Выбранный день (ключ). */
-  selectedDate: string;
-  habits: Habit[];
-  /** дата -> id привычек, отмеченных в этот день. */
-  completions: Record<string, string[]>;
-  /** дата -> вытянутая карта. */
-  tarot: Record<string, TarotDraw>;
-  /** дата -> результат броска. */
-  dice: Record<string, DiceRoll>;
-  /** id новости -> оценка пользователя. */
-  newsFeedback: Record<string, NewsFeedback>;
-}

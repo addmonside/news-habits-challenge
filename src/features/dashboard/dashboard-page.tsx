@@ -1,10 +1,11 @@
+import { useAtomValue } from "jotai";
 import { Header } from "@/app/layout/header";
-import { useAppStore } from "@/app/store";
 import { DiceTile } from "@/features/dashboard/tiles/dice-tile";
 import { HabitsTile } from "@/features/dashboard/tiles/habits-tile";
 import { HoroscopeTile } from "@/features/dashboard/tiles/horoscope-tile";
 import { NewsTile } from "@/features/dashboard/tiles/news-tile";
 import { TarotTile } from "@/features/dashboard/tiles/tarot-tile";
+import { profileAtom } from "@/services/store";
 import { PageLayout } from "@/shared/ui/page-layout";
 
 function greeting(): string {
@@ -16,8 +17,8 @@ function greeting(): string {
 }
 
 export function DashboardPage() {
-  const { state } = useAppStore();
-  const firstName = state.profile?.name?.trim().split(/\s+/)[0];
+  const profile = useAtomValue(profileAtom);
+  const firstName = profile?.name?.trim().split(/\s+/)[0];
 
   return (
     <div className="relative min-h-screen">

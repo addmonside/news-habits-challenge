@@ -1,22 +1,24 @@
 import { useQuery } from "@tanstack/react-query";
+import { useAtomValue } from "jotai";
 import { MoonStar, Sparkles } from "lucide-react";
-import { useAppStore } from "@/app/store";
+import { Tile } from "@/features/dashboard/tiles/tile";
 import { formatDateLong } from "@/services/date";
+import { profileAtom, selectedDateAtom } from "@/services/store";
 import { zodiacSignFromDateKey } from "@/services/zodiac";
 import { fetchHoroscope } from "@/shared/api/horoscope";
 import { Empty, Skeleton } from "@/shared/ui/kit";
-import { Tile } from "@/features/dashboard/tiles/tile";
 
 const SILENCE = "Звёзды молчат: эту информацию предпочли скрыть от вас.";
 
 export function HoroscopeTile() {
-  const { state } = useAppStore();
-  const birthDate = state.profile?.birthDate ?? null;
+  const profile = useAtomValue(profileAtom);
+  const selectedDate = useAtomValue(selectedDateAtom);
+  const birthDate = profile?.birthDate ?? null;
   const sign = birthDate ? zodiacSignFromDateKey(birthDate) : null;
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["horoscope", sign?.id ?? "none", state.selectedDate],
-    queryFn: async () => (sign ? fetchHoroscope(sign.id, state.selectedDate) : null),
+    queryKey: ["horoscope", sign?.id ?? "none", selectedDate],
+    queryFn: async () => (sign ? fetchHoroscope(sign.id, selectedDate) : null),
     enabled: sign !== null,
     staleTime: 1000 * 60 * 60,
   });
@@ -39,7 +41,7 @@ export function HoroscopeTile() {
           <p className="text-sm leading-relaxed text-ink-muted">{SILENCE}</p>
           <span className="inline-flex items-center gap-1 text-xs text-ink-subtle">
             <Sparkles className="h-3.5 w-3.5" />
-            {sign.symbol} {sign.name} · {formatDateLong(state.selectedDate)}
+            {sign.symbol} {sign.name} · {formatDateLong(selectedDate)}
           </span>
         </div>
       ) : (
@@ -50,7 +52,7 @@ export function HoroscopeTile() {
             </span>
             <div>
               <p className="text-sm font-semibold text-ink">{sign.name}</p>
-              <p className="text-xs text-ink-subtle">{formatDateLong(state.selectedDate)}</p>
+              <p className="text-xs text-ink-subtle">{formatDateLong(selectedDate)}</p>
             </div>
           </div>
           <p className="text-sm leading-relaxed text-ink">{data.text}</p>

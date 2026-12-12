@@ -1,30 +1,33 @@
+import { useAtomValue, useSetAtom } from "jotai";
 import { Newspaper, SlidersHorizontal, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useMemo, useState } from "react";
-import { useAppStore } from "@/app/store";
+import { Tile } from "@/features/dashboard/tiles/tile";
 import { relativeDayFromIso } from "@/services/date";
+import { newsFeedbackAtom, profileAtom, voteNewsAtom } from "@/services/store";
 import { cn } from "@/shared/lib/utils";
 import { getInterestLabel } from "@/shared/model/interests";
 import type { NewsVote } from "@/shared/model/types";
 import { Badge, Button, Empty, Skeleton, useToast } from "@/shared/ui/kit";
-import { Tile } from "@/features/dashboard/tiles/tile";
-import { AdaptationDialog } from "../../../services/news/adaptation-dialog";
 import { scoreNews } from "../../../services/news/adaptation";
+import { AdaptationDialog } from "../../../services/news/adaptation-dialog";
 import { useNews } from "../../../services/news/use-news";
 
 export function NewsTile() {
-  const { state, voteNews } = useAppStore();
+  const profile = useAtomValue(profileAtom);
+  const newsFeedback = useAtomValue(newsFeedbackAtom);
+  const voteNews = useSetAtom(voteNewsAtom);
   const { toast } = useToast();
   const { data, isLoading, isError, refetch, isFetching } = useNews();
   const [adaptationOpen, setAdaptationOpen] = useState(false);
 
-  const interests = state.profile?.interests ?? [];
+  const interests = profile?.interests ?? [];
   const scored = useMemo(
-    () => (data ? scoreNews(data, interests, state.newsFeedback) : []),
-    [data, interests, state.newsFeedback],
+    () => (data ? scoreNews(data, interests, newsFeedback) : []),
+    [data, interests, newsFeedback],
   );
 
   function handleVote(id: string, topics: string[], vote: NewsVote) {
-    voteNews(id, vote, topics);
+    voteNews({ newsId: id, vote, topics });
     toast({
       variant: "info",
       title: vote === "interesting" ? "Отмечено как интересное" : "Отмечено как неинтересное",
@@ -76,7 +79,7 @@ export function NewsTile() {
       ) : (
         <ul className="max-h-110 space-y-2 overflow-y-auto pr-1">
           {scored.slice(0, 15).map((item) => {
-            const feedback = state.newsFeedback[item.id];
+            const feedback = newsFeedback[item.id];
             const userInterest =
               interests.length > 0
                 ? item.topics.find((topic) => interests.includes(topic))

@@ -1,6 +1,7 @@
+import { useAtom, useAtomValue } from "jotai";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useAppStore } from "@/app/store";
 import { addDays, toDateKey, todayKey } from "@/services/date";
+import { completionsAtom, selectedDateAtom } from "@/services/store";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/kit";
 
@@ -21,8 +22,8 @@ const MONTHS = [
 ];
 
 export function CalendarTile() {
-  const { state, setSelectedDate } = useAppStore();
-  const selected = state.selectedDate;
+  const [selected, setSelectedDate] = useAtom(selectedDateAtom);
+  const completions = useAtomValue(completionsAtom);
   const today = todayKey();
   const [year, month] = selected.split("-").map(Number);
 
@@ -78,7 +79,7 @@ export function CalendarTile() {
           const inMonth = cell.startsWith(viewMonth);
           const isSelected = cell === selected;
           const isToday = cell === today;
-          const done = state.completions[cell]?.length ?? 0;
+          const done = completions[cell]?.length ?? 0;
           return (
             <button
               key={cell}

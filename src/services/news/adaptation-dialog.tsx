@@ -1,16 +1,19 @@
+import { useAtomValue, useSetAtom } from "jotai";
 import { RotateCcw } from "lucide-react";
 import { useState } from "react";
-import { useAppStore } from "@/app/store";
+import { newsFeedbackAtom, profileAtom, resetAdaptationAtom } from "@/services/store";
 import { getInterestLabel } from "@/shared/model/interests";
 import { Badge, Button, Dialog, Separator } from "@/shared/ui/kit";
 import { topicWeightsFromFeedback } from "./adaptation";
 
 export function AdaptationDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { state, resetAdaptation } = useAppStore();
+  const profile = useAtomValue(profileAtom);
+  const newsFeedback = useAtomValue(newsFeedbackAtom);
+  const resetAdaptation = useSetAtom(resetAdaptationAtom);
   const [confirming, setConfirming] = useState(false);
 
-  const interests = state.profile?.interests ?? [];
-  const weights = topicWeightsFromFeedback(state.newsFeedback);
+  const interests = profile?.interests ?? [];
+  const weights = topicWeightsFromFeedback(newsFeedback);
   const feedbackEntries = Object.entries(weights);
   const hasFeedback = feedbackEntries.length > 0;
 

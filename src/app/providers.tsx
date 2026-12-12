@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Provider as JotaiProvider } from "jotai";
 import type { ReactNode } from "react";
-import { AppStoreProvider } from "@/app/store";
 import { ToastProvider } from "@/shared/ui/kit";
 
 const queryClient = new QueryClient({
@@ -16,9 +16,9 @@ const queryClient = new QueryClient({
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
-      <AppStoreProvider>
+      <JotaiProvider>
         <ToastProvider>{children}</ToastProvider>
-      </AppStoreProvider>
+      </JotaiProvider>
     </QueryClientProvider>
   );
 }

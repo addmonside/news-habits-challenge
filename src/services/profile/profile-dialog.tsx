@@ -1,13 +1,14 @@
+import { useAtom } from "jotai";
 import { CalendarDays, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { useAppStore } from "@/app/store";
 import { isValidDateKey, todayKey } from "@/services/date";
+import { profileAtom } from "@/services/store";
 import { getAge, zodiacSignFromDateKey } from "@/services/zodiac";
 import { INTERESTS } from "@/shared/model/interests";
 import { Badge, Button, Dialog, Input, Label, Toggle, useToast } from "@/shared/ui/kit";
 
 export function ProfileDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { state, setProfile } = useAppStore();
+  const [profile, setProfile] = useAtom(profileAtom);
   const { toast } = useToast();
 
   const [name, setName] = useState("");
@@ -18,13 +19,13 @@ export function ProfileDialog({ open, onClose }: { open: boolean; onClose: () =>
 
   useEffect(() => {
     if (open) {
-      setName(state.profile?.name ?? "");
-      setBirthDate(state.profile?.birthDate ?? "");
-      setInterests(state.profile?.interests ?? []);
+      setName(profile?.name ?? "");
+      setBirthDate(profile?.birthDate ?? "");
+      setInterests(profile?.interests ?? []);
       setQuery("");
       setError(null);
     }
-  }, [open, state.profile]);
+  }, [open, profile]);
 
   const filteredInterests = useMemo(() => {
     const q = query.trim().toLowerCase();

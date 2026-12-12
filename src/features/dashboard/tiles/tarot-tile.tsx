@@ -1,6 +1,8 @@
+import { useAtomValue, useSetAtom } from "jotai";
 import { RotateCcw, Sparkles } from "lucide-react";
 import { useState } from "react";
-import { useAppStore } from "@/app/store";
+import { Tile } from "@/features/dashboard/tiles/tile";
+import { drawTarotAtom, resetTarotAtom, selectedDateAtom, tarotAtom } from "@/services/store";
 import { cn } from "@/shared/lib/utils";
 import {
   getTarotCard,
@@ -9,7 +11,6 @@ import {
   tarotImagePath,
 } from "@/shared/model/tarot-cards";
 import { Button, Dialog, Empty } from "@/shared/ui/kit";
-import { Tile } from "@/features/dashboard/tiles/tile";
 
 function pickRandom(count: number): TarotCard[] {
   const arr = [...TAROT_CARDS];
@@ -42,9 +43,11 @@ function CardFront({ card, className }: { card: TarotCard; className?: string })
 }
 
 export function TarotTile() {
-  const { state, drawTarot, resetTarot } = useAppStore();
-  const date = state.selectedDate;
-  const existing = state.tarot[date] ? getTarotCard(state.tarot[date].cardId) : undefined;
+  const date = useAtomValue(selectedDateAtom);
+  const tarot = useAtomValue(tarotAtom);
+  const drawTarot = useSetAtom(drawTarotAtom);
+  const resetTarot = useSetAtom(resetTarotAtom);
+  const existing = tarot[date] ? getTarotCard(tarot[date].cardId) : undefined;
 
   const [choosing, setChoosing] = useState(false);
   const [cards, setCards] = useState<TarotCard[]>([]);
@@ -62,7 +65,7 @@ export function TarotTile() {
     if (picked) return;
     setPicked(cardId);
     window.setTimeout(() => {
-      drawTarot(date, cardId);
+      drawTarot({ date, cardId });
       setChoosing(false);
       setPicked(null);
     }, 800);

@@ -1,11 +1,12 @@
+import { useAtom } from "jotai";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef } from "react";
-import { useAppStore } from "@/app/store";
 import { addDays, formatDateShort } from "@/services/date";
+import { selectedDateAtom } from "@/services/store";
 import { Button } from "@/shared/ui/kit";
 
 export function DatePicker() {
-  const { state, setSelectedDate } = useAppStore();
+  const [selectedDate, setSelectedDate] = useAtom(selectedDateAtom);
   const inputRef = useRef<HTMLInputElement>(null);
 
   function openPicker() {
@@ -24,7 +25,7 @@ export function DatePicker() {
         variant="ghost"
         size="icon"
         className="h-8 w-8"
-        onClick={() => setSelectedDate(addDays(state.selectedDate, -1))}
+        onClick={() => setSelectedDate(addDays(selectedDate, -1))}
         aria-label="Предыдущий день"
       >
         <ChevronLeft className="h-4 w-4" />
@@ -34,12 +35,12 @@ export function DatePicker() {
         onClick={openPicker}
         className="min-w-30 rounded-lg px-2 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-accent-soft"
       >
-        {formatDateShort(state.selectedDate)}
+        {formatDateShort(selectedDate)}
       </button>
       <input
         ref={inputRef}
         type="date"
-        value={state.selectedDate}
+        value={selectedDate}
         onChange={(e) => {
           if (e.target.value) setSelectedDate(e.target.value);
         }}
@@ -50,7 +51,7 @@ export function DatePicker() {
         variant="ghost"
         size="icon"
         className="h-8 w-8"
-        onClick={() => setSelectedDate(addDays(state.selectedDate, 1))}
+        onClick={() => setSelectedDate(addDays(selectedDate, 1))}
         aria-label="Следующий день"
       >
         <ChevronRight className="h-4 w-4" />

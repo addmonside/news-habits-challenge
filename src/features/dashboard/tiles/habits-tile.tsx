@@ -1,10 +1,18 @@
+import { useAtomValue, useSetAtom } from "jotai";
 import { Flame, ListChecks, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { useAppStore } from "@/app/store";
+import { Tile } from "@/features/dashboard/tiles/tile";
 import { addDays } from "@/services/date";
+import {
+  addHabitAtom,
+  completionsAtom,
+  habitsAtom,
+  removeHabitAtom,
+  selectedDateAtom,
+  toggleHabitAtom,
+} from "@/services/store";
 import { cn } from "@/shared/lib/utils";
 import { Button, Empty, Input, Progress } from "@/shared/ui/kit";
-import { Tile } from "@/features/dashboard/tiles/tile";
 
 function currentStreak(completions: Record<string, string[]>, endKey: string): number {
   let streak = 0;
@@ -17,16 +25,19 @@ function currentStreak(completions: Record<string, string[]>, endKey: string): n
 }
 
 export function HabitsTile() {
-  const { state, addHabit, removeHabit, toggleHabit } = useAppStore();
+  const habits = useAtomValue(habitsAtom);
+  const completions = useAtomValue(completionsAtom);
+  const date = useAtomValue(selectedDateAtom);
+  const addHabit = useSetAtom(addHabitAtom);
+  const removeHabit = useSetAtom(removeHabitAtom);
+  const toggleHabit = useSetAtom(toggleHabitAtom);
   const [title, setTitle] = useState("");
 
-  const date = state.selectedDate;
-  const completedIds = state.completions[date] ?? [];
-  const habits = state.habits;
+  const completedIds = completions[date] ?? [];
   const done = habits.filter((h) => completedIds.includes(h.id)).length;
   const total = habits.length;
   const percent = total === 0 ? 0 : Math.round((done / total) * 100);
-  const streak = currentStreak(state.completions, date);
+  const streak = currentStreak(completions, date);
 
   function handleAdd() {
     const value = title.trim();
@@ -72,7 +83,7 @@ export function HabitsTile() {
                     <input
                       type="checkbox"
                       checked={checked}
-                      onChange={() => toggleHabit(date, habit.id)}
+                      onChange={() => toggleHabit({ date, habitId: habit.id })}
                       aria-label={`Отметить «${habit.title}»`}
                       className="h-5 w-5 shrink-0 cursor-pointer rounded accent-success"
                     />
