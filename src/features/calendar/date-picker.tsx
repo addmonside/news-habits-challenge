@@ -1,61 +1,46 @@
 import { useAtom } from "jotai";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef } from "react";
-import { addDays, formatDateShort } from "@/services/date";
+import { CalendarDays, ChevronDown } from "lucide-react";
+import { ru } from "react-day-picker/locale";
+import { formatDateLong, parseDateKey, toDateKey } from "@/shared/lib/date";
 import { selectedDateAtom } from "@/services/profile/store";
-import { Button } from "@/shared/ui/kit";
+import { Calendar, Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/kit";
 
+/**
+ * Выбор даты в верхней панели: прозрачный триггер (иконка календаря + дата +
+ * шеврон) и всплывающий календарь (shadcn/ui Calendar + Popover).
+ * Выбранный день хранится в `selectedDateAtom` («дата — центр модели»).
+ */
 export function DatePicker() {
   const [selectedDate, setSelectedDate] = useAtom(selectedDateAtom);
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  function openPicker() {
-    const input = inputRef.current;
-    if (!input) return;
-    if (typeof input.showPicker === "function") {
-      input.showPicker();
-    } else {
-      input.click();
-    }
-  }
+  const selected = parseDateKey(selectedDate);
 
   return (
-    <div className="flex items-center gap-1 rounded-xl border border-white/50 bg-white/50 px-1 py-1 shadow-sm backdrop-blur">
-      <Button
-        variant="ghost"
-        size="icon"
-        className="h-8 w-8"
-        onClick={() => setSelectedDate(addDays(selectedDate, -1))}
-        aria-label="Предыдущий день"
-      >
-        <ChevronLeft className="h-4 w-4" />
-      </Button>
-      <button
-        type="button"
-        onClick={openPicker}
-        className="min-w-30 rounded-lg px-2 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-accent-soft"
-      >
-        {formatDateShort(selectedDate)}
-      </button>
-      <input
-        ref={inputRef}
-        type="date"
-        value={selectedDate}
-        onChange={(e) => {
-          if (e.target.value) setSelectedDate(e.target.value);
-        }}
-        className="sr-only"
+    <Popover>
+      <PopoverTrigger
         aria-label="Выбор даты"
-      />
-      <Button
-        variant="ghost"
-        size="icon"
-        className="h-8 w-8"
-        onClick={() => setSelectedDate(addDays(selectedDate, 1))}
-        aria-label="Следующий день"
+        className="group flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium text-ink transition-colors hover:bg-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 aria-expanded:bg-accent-soft"
       >
-        <ChevronRight className="h-4 w-4" />
-      </Button>
-    </div>
+        <CalendarDays className="size-4 shrink-0 text-ink" aria-hidden="true" />
+        <span className="whitespace-nowrap">{formatDateLong(selectedDate)}</span>
+        <ChevronDown
+          className="size-3.5 shrink-0 text-ink-muted transition-transform group-aria-expanded:rotate-180"
+          aria-hidden="true"
+        />
+      </PopoverTrigger>
+      <PopoverContent
+        align="start"
+        sideOffset={8}
+        className="w-auto rounded-xl border border-border bg-popover p-2 shadow-pop ring-0"
+      >
+        <Calendar
+          mode="single"
+          selected={selected}
+          onSelect={(date) => {
+            if (date) setSelectedDate(toDateKey(date));
+          }}
+          locale={ru}
+        />
+      </PopoverContent>
+    </Popover>
   );
 }

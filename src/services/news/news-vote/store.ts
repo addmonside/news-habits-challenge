@@ -1,5 +1,5 @@
 import { atom } from "jotai";
-import { localAtom } from "@/services/atom-storage";
+import { localAtom } from "@/shared/lib/atom-storage";
 import type { NewsFeedback, NewsVote } from "@/shared/model/types";
 
 /** Стор оценок новостей для адаптации (Jotai, localStorage). */

@@ -1,5 +1,5 @@
-import { localAtom, sessionAtom } from "@/services/atom-storage";
-import { todayKey } from "@/services/date";
+import { localAtom, sessionAtom } from "@/shared/lib/atom-storage";
+import { todayKey } from "@/shared/lib/date";
 import type { Profile } from "@/shared/model/types";
 
 /**

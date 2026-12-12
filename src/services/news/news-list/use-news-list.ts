@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchNews } from "@/shared/api/news";
 
-export function useNews() {
+export function useNewsList() {
   return useQuery({
     queryKey: ["news"],
     queryFn: fetchNews,

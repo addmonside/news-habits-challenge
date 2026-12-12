@@ -23,6 +23,16 @@
       }
     }
   },
+  "overrides": [
+    {
+      "includes": ["src/shared/ui/kit/*.tsx"],
+      "linter": {
+        "rules": {
+          "correctness": { "noComponentHookFactories": "off" }
+        }
+      }
+    }
+  ],
   "css": {
     "parser": {
       "tailwindDirectives": true

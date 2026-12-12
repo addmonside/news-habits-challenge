@@ -288,6 +288,7 @@ type(feature): description
 - vite — сборщик и dev-сервер
 - tailwindcss — утилитарный CSS
 - shadcn / base ui — UI-кит (компоненты в `shared/ui/kit`)
+- react-day-picker — календарь (date picker в шапке: Calendar + Popover)
 - zod — валидация форм и ответов API
 - biome — линтер и форматтер
 - vitest — unit-тесты

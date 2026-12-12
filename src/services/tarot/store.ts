@@ -1,5 +1,5 @@
 import { atom } from "jotai";
-import { localAtom } from "@/services/atom-storage";
+import { localAtom } from "@/shared/lib/atom-storage";
 import type { TarotDraw } from "@/shared/model/types";
 
 /** Стор Таро (Jotai, localStorage): вытянутая карта по датам. */

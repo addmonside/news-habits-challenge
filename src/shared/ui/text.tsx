@@ -9,6 +9,8 @@ const variants = cva("", {
       "page-title": "text-2xl font-bold tracking-tight text-ink",
       "page-description": "mt-1 text-sm text-ink-muted",
       "dashboard-tile-title": "font-semibold leading-tight text-ink",
+      "news-source-date": "text-2xs text-ink-subtle",
+      "header-title": "truncate font-semibold tracking-tight text-ink",
     },
   },
   defaultVariants: {

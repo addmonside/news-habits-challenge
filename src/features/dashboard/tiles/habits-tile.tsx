@@ -2,7 +2,7 @@ import { useAtomValue, useSetAtom } from "jotai";
 import { Flame, ListChecks, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Tile } from "@/features/dashboard/tiles/tile";
-import { addDays } from "@/services/date";
+import { addDays } from "@/shared/lib/date";
 import {
   addHabitAtom,
   completionsAtom,

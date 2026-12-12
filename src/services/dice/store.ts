@@ -1,5 +1,5 @@
 import { atom } from "jotai";
-import { localAtom } from "@/services/atom-storage";
+import { localAtom } from "@/shared/lib/atom-storage";
 import type { DiceRoll } from "@/shared/model/types";
 
 /** Стор кубика (Jotai, localStorage): результат по датам. */

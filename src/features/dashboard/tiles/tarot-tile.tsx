@@ -24,7 +24,7 @@ function pickRandom(count: number): TarotCard[] {
 
 function CardBack() {
   return (
-    <div className="flex h-full w-full items-center justify-center rounded-xl border border-accent/40 bg-gradient-to-br from-accent to-accent-hover shadow-soft">
+    <div className="flex h-full w-full items-center justify-center rounded-xl border border-accent/40 bg-linear-to-br from-accent to-accent-hover shadow-soft">
       <span className="text-2xl text-white/80">✦</span>
     </div>
   );
@@ -82,7 +82,7 @@ export function TarotTile() {
             className="group w-40 transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 rounded-xl"
             aria-label="Увеличить карту"
           >
-            <div className="aspect-[3/5] w-40">
+            <div className="aspect-3/5 w-40">
               <CardFront card={existing} />
             </div>
           </button>
@@ -123,7 +123,7 @@ export function TarotTile() {
               type="button"
               onClick={() => handlePick(card.id)}
               disabled={picked !== null}
-              className="perspective-1000 aspect-[3/5] w-28 focus-visible:outline-none"
+              className="perspective-1000 aspect-3/5 w-28 focus-visible:outline-none"
               aria-label={`Карта ${card.name}`}
             >
               <div className={cn("flip-inner", picked === card.id && "flipped")}>

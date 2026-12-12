@@ -1,10 +1,18 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 /* ===== Дизайн-токены (glassmorphism + лёгкий неоморфизм) ===== */
 @theme {
   --font-sans:
     "Onest", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, sans-serif;
+
+  /* Типографика: дополнительный сверхмалый размер */
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.875rem;
 
   /* Акцент — мягкий фиолетовый */
   --color-accent: #6e5bd7;
@@ -47,8 +55,38 @@
   --shadow-pop: 0 18px 50px -16px rgba(35, 32, 58, 0.28);
 }
 
+/* ===== shadcn/ui: семантические токены, привязанные к дизайну ===== */
 :root {
   color-scheme: light;
+
+  --background: #f2f0fa;
+  --foreground: #23203a;
+
+  --card: #ffffff;
+  --card-foreground: #23203a;
+
+  --popover: #ffffff;
+  --popover-foreground: #23203a;
+
+  --primary: #6e5bd7;
+  --primary-foreground: #ffffff;
+
+  --secondary: #ece9fa;
+  --secondary-foreground: #5c49c6;
+
+  --muted: #f2f0fa;
+  --muted-foreground: #6f6b88;
+
+  --accent: #ece9fa;
+  --accent-foreground: #6e5bd7;
+
+  --destructive: #d65f7a;
+
+  --border: #e7e5f2;
+  --input: #e7e5f2;
+  --ring: #6e5bd7;
+
+  --radius: 0.75rem;
 }
 
 html,
@@ -138,5 +176,39 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== Маппинг семантических токенов shadcn/ui в утилиты Tailwind =====
+   `accent`, `border` и `background` намеренно не переопределяются —
+   в этом проекте они уже заданы как дизайн-токены (акцент-фиолетовый,
+   обводка, фон) и являются источником правды. */
+@theme inline {
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }

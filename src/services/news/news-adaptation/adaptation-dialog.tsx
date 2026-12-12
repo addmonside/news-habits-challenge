@@ -1,13 +1,13 @@
 import { useAtomValue, useSetAtom } from "jotai";
 import { RotateCcw } from "lucide-react";
 import { useState } from "react";
-import { newsFeedbackAtom, resetAdaptationAtom } from "@/services/news/store";
+import { newsFeedbackAtom, resetAdaptationAtom } from "@/services/news/news-vote/store";
 import { profileAtom } from "@/services/profile/store";
 import { getInterestLabel } from "@/shared/model/interests";
 import { Badge, Button, Dialog, Separator } from "@/shared/ui/kit";
 import { topicWeightsFromFeedback } from "./adaptation";
 
-export function AdaptationDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function NewsAdaptationDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const profile = useAtomValue(profileAtom);
   const newsFeedback = useAtomValue(newsFeedbackAtom);
   const resetAdaptation = useSetAtom(resetAdaptationAtom);

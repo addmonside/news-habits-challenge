@@ -1,7 +1,7 @@
 import { useAtom } from "jotai";
 import { CalendarDays, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { isValidDateKey, todayKey } from "@/services/date";
+import { isValidDateKey, todayKey } from "@/shared/lib/date";
 import { getAge, zodiacSignFromDateKey } from "@/services/horoscope/zodiac";
 import { profileAtom } from "@/services/profile/store";
 import { INTERESTS } from "@/shared/model/interests";
