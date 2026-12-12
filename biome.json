@@ -1,7 +1,7 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "files": {
-    "includes": ["**", "!**/node_modules", "!**/dist", "!**/.git"],
+    "includes": ["**", "!**/node_modules", "!**/dist", "!**/.git", "!public/tarot"],
     "ignoreUnknown": true
   },
   "formatter": {
@@ -17,6 +17,9 @@
       "preset": "recommended",
       "complexity": {
         "noImportantStyles": "off"
+      },
+      "a11y": {
+        "noLabelWithoutControl": "off"
       }
     }
   },

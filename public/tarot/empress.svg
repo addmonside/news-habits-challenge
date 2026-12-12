@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="510" viewBox="0 0 300 510" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Рамка -->
+  <rect x="14" y="14" width="272" height="482" rx="10" stroke-width="3"/>
+  <rect x="26" y="26" width="248" height="458" rx="6" stroke-width="1.4"/>
+
+  <defs>
+    <g id="star">
+      <path d="M0 -9 L2.2 -2.8 L8.6 -2.8 L3.5 1.1 L5.3 7.3 L0 3.4 L-5.3 7.3 L-3.5 1.1 L-8.6 -2.8 L-2.2 -2.8 Z" stroke-width="1.2"/>
+    </g>
+    <g id="wheat">
+      <path d="M0 0 L0 -74" stroke-width="2"/>
+      <path d="M0 -6 l-7 -7 M0 -6 l7 -7 M0 -18 l-7 -7 M0 -18 l7 -7 M0 -30 l-7 -7 M0 -30 l7 -7 M0 -42 l-7 -7 M0 -42 l7 -7 M0 -54 l-7 -7 M0 -54 l7 -7 M0 -66 l-7 -7 M0 -66 l7 -7" stroke-width="1.6"/>
+    </g>
+  </defs>
+
+  <!-- Корона из 12 звёзд -->
+  <g fill="#000000">
+    <use href="#star" x="150" y="66"/>
+    <use href="#star" x="122" y="72"/>
+    <use href="#star" x="178" y="72"/>
+    <use href="#star" x="97" y="90"/>
+    <use href="#star" x="203" y="90"/>
+    <use href="#star" x="78" y="118"/>
+    <use href="#star" x="222" y="118"/>
+    <use href="#star" x="66" y="154"/>
+    <use href="#star" x="234" y="154"/>
+    <use href="#star" x="62" y="196"/>
+    <use href="#star" x="238" y="196"/>
+    <use href="#star" x="66" y="240"/>
+    <use href="#star" x="234" y="240"/>
+  </g>
+
+  <!-- Голова и корона -->
+  <circle cx="150" cy="238" r="30" stroke-width="2.4"/>
+  <path d="M128 214 q22 -20 44 0" stroke-width="2.4"/>
+
+  <!-- Одеяние (сидящая фигура) -->
+  <path d="M150 268 q-2 22 -20 34 q-30 20 -58 118 l0 26 q0 12 10 12 l136 0 q10 0 10 -12 l0 -26 q-28 -98 -58 -118 q-18 -12 -20 -34 Z" stroke-width="2.4"/>
+
+  <!-- Руки, сложенные на коленях -->
+  <path d="M118 330 q-14 34 -6 62 M182 330 q14 34 6 62" stroke-width="2.2"/>
+
+  <!-- Скипетр / колосья по бокам -->
+  <g transform="translate(64 316)"><use href="#wheat"/></g>
+  <g transform="translate(236 316)"><use href="#wheat"/></g>
+
+  <!-- Сердце -->
+  <path d="M150 470 c-2 -16 -26 -30 -26 -44 c0 -8 7 -14 14 -14 c6 0 10 3 12 7 c2 -4 6 -7 12 -7 c7 0 14 6 14 14 c0 14 -24 28 -26 44 Z" stroke-width="2.4"/>
+</svg>

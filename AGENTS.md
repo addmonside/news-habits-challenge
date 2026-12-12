@@ -13,8 +13,8 @@
 
 ## 1. Стек и инструменты
 
-- Node.js 20.19+ (или 22.12+), pnpm.
-- React + React Compiler, React Router, TanStack Query, TanStack Form.
+- Node.js 20.19+ (или 22.12+), Bun.
+- React + React Router, TanStack Query.
 - TypeScript (strict), Vite, Tailwind CSS.
 - shadcn/ui + Base UI, Lucide.
 - Zod — валидация форм и ответов API.
@@ -145,22 +145,21 @@ spacing scale; тени/blur; z-index.
 ## 7. Команды и проверки
 
 ```bash
-pnpm install
+bun install
 cp .env.example .env   # заполнить VITE_NEWS_API_URL и ключ, если нужен
-pnpm dev               # dev-сервер с HMR, проверкой TS и Biome
-pnpm build             # tsc -b + vite build
-pnpm lint              # Biome
-pnpm lint:fix          # автофиксы и форматирование
-pnpm format            # только форматирование
-pnpm vitest            # unit + тесты историй компонентов в браузере
-pnpm storybook         # Storybook на 6006
+bun run dev            # dev-сервер с HMR, проверкой TS и Biome
+bun run build          # tsc --noEmit + vite build
+bun run lint           # Biome
+bun run lint:fix       # автофиксы и форматирование
+bun run format         # только форматирование
+bun run test           # unit-тесты (Vitest)
 ```
 
 ### Перед сдачей изменений агент обязан:
 
-1. pnpm lint — без ошибок.
-1. pnpm build — успешно.
-1. pnpm vitest — зелёные тесты (если затронута логика).
+1. bun run lint — без ошибок.
+1. bun run build — успешно.
+1. bun run test — зелёные тесты (если затронута логика).
 1. Проверить сценарии из раздела «Как проверить» (см. README).
 
 ## Формат коммитов
@@ -209,4 +208,4 @@ type(feature): description
       [ ] Адаптив: десктоп grid, мобильный одна колонка, адаптивная верхняя панель.
       [ ] Стиль: glassmorphism + лёгкий неоморфизм, без кислотности; SVG-знаки зодиака
       на фоне.
-      [ ] pnpm lint, pnpm build, pnpm vitest — зелёные.
+      [ ] bun run lint, bun run build, bun run test — зелёные.
