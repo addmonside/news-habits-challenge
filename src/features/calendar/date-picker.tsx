@@ -2,7 +2,7 @@ import { useAtom } from "jotai";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef } from "react";
 import { addDays, formatDateShort } from "@/services/date";
-import { selectedDateAtom } from "@/services/store";
+import { selectedDateAtom } from "@/services/profile/store";
 import { Button } from "@/shared/ui/kit";
 
 export function DatePicker() {

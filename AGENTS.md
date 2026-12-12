@@ -34,7 +34,7 @@
 src/
 ├── app/ — точка входа, провайдеры, роутер
 ├── features/ — крупные куски функциональности
-├── services/ — переиспользуемые бизнес-модули (zodiac, date, store — Jotai-атомы)
+├── services/ — переиспользуемые бизнес-модули (zodiac, date, profile/habits/dice/news/tarot — сторы на Jotai)
 ├── shared/
 │ ├── api/ — клиент источника новостей, схемы, обработка ошибок
 │ ├── lib/ — инфраструктура и хелперы
@@ -94,7 +94,7 @@ src/
 11. **Сохранение после перезагрузки**: профиль, привычки, отметки, Таро и кубик
     по датам — в `localStorage`; список привычек хранится отдельно от данных
     выполнения; выбранная дата — в `sessionStorage`. Состояние — на Jotai
-    (`atomWithStorage`), см. `src/services/store.ts`.
+    (`atomWithStorage`), см. `src/services/*/store.ts`.
 
 ---
 

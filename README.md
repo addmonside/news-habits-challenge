@@ -63,22 +63,23 @@
 
 ## Менеджер состояния и хранение (Jotai)
 
-Состояние приложения — на **Jotai**. Все данные хранятся через `atomWithStorage`
-в `src/services/store.ts`:
+Состояние приложения — на **Jotai**. Каждый домен — отдельный стор в своём файле
+(один стор — один файл), данные хранятся через `atomWithStorage`:
 
-| Атом                           | Ключ           | Хранилище        |
-| ------------------------------ | -------------- | ---------------- |
-| `selectedDateAtom`             | `selectedDate` | `sessionStorage` |
-| `profileAtom`                  | `profile`      | `localStorage`   |
-| `habitsAtom` (список)          | `habits`       | `localStorage`   |
-| `completionsAtom` (выполнение) | `completions`  | `localStorage`   |
-| `tarotAtom`                    | `tarot`        | `localStorage`   |
-| `diceAtom`                     | `dice`         | `localStorage`   |
-| `newsFeedbackAtom`             | `newsFeedback` | `localStorage`   |
+| Стор            | Файл                        | Атомы                 | Хранилище        |
+| --------------- | --------------------------- | --------------------- | ---------------- |
+| Профиль и дата  | `services/profile/store.ts` | `selectedDateAtom`    | `sessionStorage` |
+|                 |                             | `profileAtom`         | `localStorage`   |
+| Привычки        | `services/habits/store.ts`  | `habitsAtom` (список) | `localStorage`   |
+|                 |                             | `completionsAtom`     | `localStorage`   |
+| Таро            | `services/tarot/store.ts`   | `tarotAtom`           | `localStorage`   |
+| Кубик           | `services/dice/store.ts`    | `diceAtom`            | `localStorage`   |
+| Оценки новостей | `services/news/store.ts`    | `newsFeedbackAtom`    | `localStorage`   |
 
 Список привычек (`habits`) хранится **отдельно** от данных выполнения
 (`completions`). Действия (добавление привычки, отметка, голос за новость и т.д.) —
-это write-атомы (`addHabitAtom`, `toggleHabitAtom`, …).
+это write-атомы (`addHabitAtom`, `toggleHabitAtom`, …). Общие хелперы
+`localAtom`/`sessionAtom` — в `services/atom-storage.ts`.
 
 ---
 
@@ -223,7 +224,7 @@ src/
 ├── features/ — крупные куски функциональности (profile, habits, calendar,
 │ news, horoscope, tarot, dice, adaptation)
 ├── services/ — код, который используется в нескольких фичах (zodiac, date,
-│ store — Jotai-атомы и экшены)
+│ profile/habits/dice/news/tarot — сторы на Jotai)
 ├── shared/ — утилиты, модель, конфиги, UI-кит
 │ ├── api/ — клиент источника новостей, схемы, обработка ошибок
 │ ├── lib/ — инфраструктура и хелперы

@@ -3,7 +3,7 @@ import { Sparkles } from "lucide-react";
 import { useState } from "react";
 import { DatePicker } from "@/features/calendar/date-picker";
 import { ProfileDialog } from "@/services/profile/profile-dialog";
-import { profileAtom } from "@/services/store";
+import { profileAtom } from "@/services/profile/store";
 import { Avatar } from "@/shared/ui/kit";
 
 export function Header() {

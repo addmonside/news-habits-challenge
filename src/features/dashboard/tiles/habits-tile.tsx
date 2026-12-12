@@ -8,9 +8,9 @@ import {
   completionsAtom,
   habitsAtom,
   removeHabitAtom,
-  selectedDateAtom,
   toggleHabitAtom,
-} from "@/services/store";
+} from "@/services/habits/store";
+import { selectedDateAtom } from "@/services/profile/store";
 import { cn } from "@/shared/lib/utils";
 import { Button, Empty, Input, Progress } from "@/shared/ui/kit";
 

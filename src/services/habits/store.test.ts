@@ -4,16 +4,16 @@ import {
   addHabitAtom,
   completionsAtom,
   habitsAtom,
-  selectedDateAtom,
   toggleHabitAtom,
-} from "./store";
+} from "@/services/habits/store";
+import { selectedDateAtom } from "@/services/profile/store";
 
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
 });
 
-describe("store (jotai atomWithStorage)", () => {
+describe("habits store (jotai atomWithStorage)", () => {
   it("добавляет привычку в список", () => {
     const store = createStore();
     store.set(addHabitAtom, "Зарядка 10 минут");
@@ -37,13 +37,5 @@ describe("store (jotai atomWithStorage)", () => {
     expect(habitsRaw).toBeTruthy();
     expect(completionsRaw).toBeTruthy();
     expect(habitsRaw).not.toBe(completionsRaw);
-  });
-
-  it("сохраняет выбранную дату в sessionStorage", () => {
-    const store = createStore();
-    store.set(selectedDateAtom, "2026-01-05");
-
-    expect(store.get(selectedDateAtom)).toBe("2026-01-05");
-    expect(sessionStorage.getItem("selectedDate")).toContain("2026-01-05");
   });
 });

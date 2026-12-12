@@ -3,8 +3,8 @@ import { useAtomValue } from "jotai";
 import { MoonStar, Sparkles } from "lucide-react";
 import { Tile } from "@/features/dashboard/tiles/tile";
 import { formatDateLong } from "@/services/date";
-import { profileAtom, selectedDateAtom } from "@/services/store";
-import { zodiacSignFromDateKey } from "@/services/zodiac";
+import { zodiacSignFromDateKey } from "@/services/horoscope/zodiac";
+import { profileAtom, selectedDateAtom } from "@/services/profile/store";
 import { fetchHoroscope } from "@/shared/api/horoscope";
 import { Empty, Skeleton } from "@/shared/ui/kit";
 

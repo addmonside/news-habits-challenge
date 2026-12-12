@@ -5,7 +5,7 @@ import { HabitsTile } from "@/features/dashboard/tiles/habits-tile";
 import { HoroscopeTile } from "@/features/dashboard/tiles/horoscope-tile";
 import { NewsTile } from "@/features/dashboard/tiles/news-tile";
 import { TarotTile } from "@/features/dashboard/tiles/tarot-tile";
-import { profileAtom } from "@/services/store";
+import { profileAtom } from "@/services/profile/store";
 import { PageLayout } from "@/shared/ui/page-layout";
 
 function greeting(): string {

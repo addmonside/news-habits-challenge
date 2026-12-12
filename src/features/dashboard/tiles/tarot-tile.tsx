@@ -2,7 +2,8 @@ import { useAtomValue, useSetAtom } from "jotai";
 import { RotateCcw, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Tile } from "@/features/dashboard/tiles/tile";
-import { drawTarotAtom, resetTarotAtom, selectedDateAtom, tarotAtom } from "@/services/store";
+import { selectedDateAtom } from "@/services/profile/store";
+import { drawTarotAtom, resetTarotAtom, tarotAtom } from "@/services/tarot/store";
 import { cn } from "@/shared/lib/utils";
 import {
   getTarotCard,

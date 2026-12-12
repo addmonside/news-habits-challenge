@@ -3,7 +3,8 @@ import { Newspaper, SlidersHorizontal, ThumbsDown, ThumbsUp } from "lucide-react
 import { useMemo, useState } from "react";
 import { Tile } from "@/features/dashboard/tiles/tile";
 import { relativeDayFromIso } from "@/services/date";
-import { newsFeedbackAtom, profileAtom, voteNewsAtom } from "@/services/store";
+import { newsFeedbackAtom, voteNewsAtom } from "@/services/news/store";
+import { profileAtom } from "@/services/profile/store";
 import { cn } from "@/shared/lib/utils";
 import { getInterestLabel } from "@/shared/model/interests";
 import type { NewsVote } from "@/shared/model/types";

@@ -2,8 +2,8 @@ import { useAtom } from "jotai";
 import { CalendarDays, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { isValidDateKey, todayKey } from "@/services/date";
-import { profileAtom } from "@/services/store";
-import { getAge, zodiacSignFromDateKey } from "@/services/zodiac";
+import { getAge, zodiacSignFromDateKey } from "@/services/horoscope/zodiac";
+import { profileAtom } from "@/services/profile/store";
 import { INTERESTS } from "@/shared/model/interests";
 import { Badge, Button, Dialog, Input, Label, Toggle, useToast } from "@/shared/ui/kit";
 
