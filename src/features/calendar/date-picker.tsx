@@ -32,7 +32,7 @@ export function DatePicker() {
       <button
         type="button"
         onClick={openPicker}
-        className="min-w-[7.5rem] rounded-lg px-2 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-accent-soft"
+        className="min-w-30 rounded-lg px-2 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-accent-soft"
       >
         {formatDateShort(state.selectedDate)}
       </button>

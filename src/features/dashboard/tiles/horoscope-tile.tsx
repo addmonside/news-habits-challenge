@@ -5,7 +5,7 @@ import { formatDateLong } from "@/services/date";
 import { zodiacSignFromDateKey } from "@/services/zodiac";
 import { fetchHoroscope } from "@/shared/api/horoscope";
 import { Empty, Skeleton } from "@/shared/ui/kit";
-import { Tile } from "@/shared/ui/tile";
+import { Tile } from "@/features/dashboard/tiles/tile";
 
 const SILENCE = "Звёзды молчат: эту информацию предпочли скрыть от вас.";
 

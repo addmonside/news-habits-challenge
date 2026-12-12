@@ -4,7 +4,7 @@ import { useAppStore } from "@/app/store";
 import { addDays } from "@/services/date";
 import { cn } from "@/shared/lib/utils";
 import { Button, Empty, Input, Progress } from "@/shared/ui/kit";
-import { Tile } from "@/shared/ui/tile";
+import { Tile } from "@/features/dashboard/tiles/tile";
 
 function currentStreak(completions: Record<string, string[]>, endKey: string): number {
   let streak = 0;

@@ -6,10 +6,10 @@ import { cn } from "@/shared/lib/utils";
 import { getInterestLabel } from "@/shared/model/interests";
 import type { NewsVote } from "@/shared/model/types";
 import { Badge, Button, Empty, Skeleton, useToast } from "@/shared/ui/kit";
-import { Tile } from "@/shared/ui/tile";
-import { AdaptationDialog } from "./AdaptationDialog";
-import { scoreNews } from "./adaptation";
-import { useNews } from "./useNews";
+import { Tile } from "@/features/dashboard/tiles/tile";
+import { AdaptationDialog } from "../../../services/news/adaptation-dialog";
+import { scoreNews } from "../../../services/news/adaptation";
+import { useNews } from "../../../services/news/use-news";
 
 export function NewsTile() {
   const { state, voteNews } = useAppStore();
@@ -74,7 +74,7 @@ export function NewsTile() {
           description="Новостей пока нет — загляните позже."
         />
       ) : (
-        <ul className="max-h-[440px] space-y-2 overflow-y-auto pr-1">
+        <ul className="max-h-110 space-y-2 overflow-y-auto pr-1">
           {scored.slice(0, 15).map((item) => {
             const feedback = state.newsFeedback[item.id];
             const userInterest =

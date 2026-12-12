@@ -1,9 +1,9 @@
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useAppStore } from "@/app/store";
-import { DatePicker } from "@/features/calendar/DatePicker";
-import { ProfileDialog } from "@/features/profile/ProfileDialog";
+import { DatePicker } from "@/features/calendar/date-picker";
 import { Avatar } from "@/shared/ui/kit";
+import { ProfileDialog } from "@/services/profile/profile-dialog";
 
 export function Header() {
   const { state } = useAppStore();

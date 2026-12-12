@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import { Providers } from "@/app/providers";
-import { DashboardPage } from "@/app/routes/dashboard";
+import { DashboardPage } from "@/features/dashboard/dashboard-page";
 
 export function App() {
   return (

@@ -2,6 +2,7 @@ import { Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/kit";
+import { Text } from "@/shared/ui/text";
 
 export interface TileProps {
   title: string;
@@ -26,7 +27,9 @@ export function Tile({ title, icon, action, entertainment, className, children }
               {icon}
             </span>
           ) : null}
-          <h2 className="font-semibold leading-tight text-ink">{title}</h2>
+          <Text as="h2" variant="dashboard-tile-title">
+            {title}
+          </Text>
         </div>
         <div className="flex items-center gap-2">
           {entertainment ? (

@@ -9,7 +9,7 @@ import {
   tarotImagePath,
 } from "@/shared/model/tarot-cards";
 import { Button, Dialog, Empty } from "@/shared/ui/kit";
-import { Tile } from "@/shared/ui/tile";
+import { Tile } from "@/features/dashboard/tiles/tile";
 
 function pickRandom(count: number): TarotCard[] {
   const arr = [...TAROT_CARDS];
@@ -138,7 +138,7 @@ export function TarotTile() {
       <Dialog open={enlarge !== null} onClose={() => setEnlarge(null)} title={enlarge?.name}>
         {enlarge ? (
           <div className="flex flex-col items-center gap-4">
-            <div className="aspect-[3/5] w-56">
+            <div className="aspect-3/5 w-56">
               <CardFront card={enlarge} />
             </div>
             <p className="text-sm leading-relaxed text-ink-muted">{enlarge.description}</p>

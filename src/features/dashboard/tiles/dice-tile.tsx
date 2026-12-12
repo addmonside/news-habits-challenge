@@ -4,7 +4,7 @@ import { useAppStore } from "@/app/store";
 import { cn } from "@/shared/lib/utils";
 import { DICE_SIDES, diceMessage } from "@/shared/model/dice";
 import { Button, Dialog, Empty } from "@/shared/ui/kit";
-import { Tile } from "@/shared/ui/tile";
+import { Tile } from "@/features/dashboard/tiles/tile";
 
 export function DiceTile() {
   const { state, rollDice, resetDice } = useAppStore();
@@ -46,7 +46,7 @@ export function DiceTile() {
         <div className="flex flex-col items-center gap-3 text-center">
           <div
             className={cn(
-              "flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent-hover text-4xl font-bold text-white shadow-pop",
+              "flex h-20 w-20 items-center justify-center rounded-2xl bg-linear-to-br from-accent to-accent-hover text-4xl font-bold text-white shadow-pop",
             )}
           >
             {result.value}
