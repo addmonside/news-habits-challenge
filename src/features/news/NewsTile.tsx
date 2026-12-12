@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useAppStore } from "@/app/store";
 import { relativeDayFromIso } from "@/services/date";
 import { cn } from "@/shared/lib/utils";
+import { getInterestLabel } from "@/shared/model/interests";
 import type { NewsVote } from "@/shared/model/types";
 import { Badge, Button, Empty, Skeleton, useToast } from "@/shared/ui/kit";
 import { Tile } from "@/shared/ui/tile";
@@ -76,6 +77,10 @@ export function NewsTile() {
         <ul className="max-h-[440px] space-y-2 overflow-y-auto pr-1">
           {scored.slice(0, 15).map((item) => {
             const feedback = state.newsFeedback[item.id];
+            const userInterest =
+              interests.length > 0
+                ? item.topics.find((topic) => interests.includes(topic))
+                : undefined;
             return (
               <li
                 key={item.id}
@@ -124,8 +129,8 @@ export function NewsTile() {
                     {item.source}
                     {item.publishedAt ? ` · ${relativeDayFromIso(item.publishedAt)}` : ""}
                   </span>
-                  <Badge variant={item.reason ? "secondary" : "muted"}>
-                    {item.reason || "Общая лента"}
+                  <Badge variant={userInterest ? "secondary" : "muted"}>
+                    {userInterest ? getInterestLabel(userInterest) : "Общая лента"}
                   </Badge>
                 </div>
               </li>

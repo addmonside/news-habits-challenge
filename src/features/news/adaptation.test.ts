@@ -10,7 +10,6 @@ function item(id: string, topics: string[]): NewsItem {
     url: `https://example.com/${id}`,
     publishedAt: "",
     topics,
-    reason: "",
   };
 }
 

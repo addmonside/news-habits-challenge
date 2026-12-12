@@ -25,7 +25,7 @@ export function DashboardPage() {
       <ZodiacBackground />
       <Header />
 
-      <main className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6">
         <div className="mb-6">
           <h1 className="text-2xl font-bold tracking-tight text-ink">
             {greeting()}

@@ -1,4 +1,12 @@
-import { createContext, type ReactNode, useCallback, useContext, useMemo, useState } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { todayKey } from "@/services/date";
 import { loadJSON, saveJSON } from "@/services/storage";
 import type { AppState, Habit, NewsVote, Profile } from "@/shared/model/types";
@@ -46,12 +54,13 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
     return { ...defaultState(), ...loaded };
   });
 
+  // Персистентность: сохраняем состояние после каждой записи.
+  useEffect(() => {
+    saveJSON(STORAGE_KEY, state);
+  }, [state]);
+
   const update = useCallback((updater: (prev: AppState) => AppState) => {
-    setState((prev) => {
-      const next = updater(prev);
-      saveJSON(STORAGE_KEY, next);
-      return next;
-    });
+    setState((prev) => updater(prev));
   }, []);
 
   const value = useMemo<AppStore>(() => {

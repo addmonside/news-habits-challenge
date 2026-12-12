@@ -43,8 +43,6 @@ export interface NewsItem {
   publishedAt: string;
   /** Совпавшие интересы (id). */
   topics: string[];
-  /** Бейдж «почему выбрано». */
-  reason: string;
 }
 
 export interface HoroscopeEntry {

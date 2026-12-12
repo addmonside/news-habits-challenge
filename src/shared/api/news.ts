@@ -1,5 +1,5 @@
 import { stripHtml } from "@/shared/lib/text";
-import { getInterestLabel, matchInterests } from "@/shared/model/interests";
+import { matchInterests } from "@/shared/model/interests";
 import { NEWS_SOURCES } from "@/shared/model/news-sources";
 import type { NewsItem } from "@/shared/model/types";
 import { fetchText } from "./http";
@@ -31,7 +31,6 @@ export async function fetchNews(): Promise<NewsItem[]> {
             url: entry.link,
             publishedAt: entry.pubDate ?? "",
             topics,
-            reason: topics.length > 0 ? getInterestLabel(topics[0]) : "",
           } satisfies NewsItem;
         });
     }),
