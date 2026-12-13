@@ -1,8 +1,8 @@
 import { useAtom } from "jotai";
 import { CalendarDays, ChevronDown } from "lucide-react";
 import { ru } from "react-day-picker/locale";
-import { formatDateLong, parseDateKey, toDateKey } from "@/shared/lib/date";
 import { selectedDateAtom } from "@/services/profile/store";
+import { formatDateLong, parseDateKey, toDateKey } from "@/shared/lib/date";
 import { Calendar, Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/kit";
 
 /**

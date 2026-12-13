@@ -3,21 +3,22 @@ import { Dices, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { Tile } from "@/features/dashboard/tiles/tile";
 import { diceAtom, resetDiceAtom, rollDiceAtom } from "@/services/dice/store";
+import { usePopup } from "@/services/popup";
 import { selectedDateAtom } from "@/services/profile/store";
 import { cn } from "@/shared/lib/utils";
 import { DICE_SIDES, diceMessage } from "@/shared/model/dice";
-import { Button, Dialog, Empty } from "@/shared/ui/kit";
+import { Button, Empty } from "@/shared/ui/kit";
 
 export function DiceTile() {
   const date = useAtomValue(selectedDateAtom);
   const dice = useAtomValue(diceAtom);
   const rollDice = useSetAtom(rollDiceAtom);
   const resetDice = useSetAtom(resetDiceAtom);
+  const { openPopup } = usePopup("confirm");
   const result = dice[date];
 
   const [rolling, setRolling] = useState(false);
   const [displayValue, setDisplayValue] = useState<number | null>(null);
-  const [confirmReset, setConfirmReset] = useState(false);
 
   function roll() {
     if (rolling) return;
@@ -41,7 +42,6 @@ export function DiceTile() {
 
   function handleReset() {
     resetDice(date);
-    setConfirmReset(false);
   }
 
   return (
@@ -63,7 +63,20 @@ export function DiceTile() {
               {diceMessage(result.value)}
             </p>
           </div>
-          <Button variant="ghost" size="sm" onClick={() => setConfirmReset(true)}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() =>
+              openPopup({
+                title: "Сбросить результат?",
+                description:
+                  "Результат броска на выбранный день будет удалён. Действие можно повторить.",
+                confirmLabel: "Сбросить",
+                destructive: true,
+                onConfirm: handleReset,
+              })
+            }
+          >
             <RotateCcw className="h-3.5 w-3.5" />
             Сбросить результат
           </Button>
@@ -88,22 +101,6 @@ export function DiceTile() {
           </div>
         </div>
       ) : null}
-
-      <Dialog
-        open={confirmReset}
-        onClose={() => setConfirmReset(false)}
-        title="Сбросить результат?"
-        description="Результат броска на выбранный день будет удалён. Действие можно повторить."
-      >
-        <div className="flex justify-end gap-2">
-          <Button variant="ghost" onClick={() => setConfirmReset(false)}>
-            Отмена
-          </Button>
-          <Button variant="destructive" onClick={handleReset}>
-            Сбросить
-          </Button>
-        </div>
-      </Dialog>
     </Tile>
   );
 }

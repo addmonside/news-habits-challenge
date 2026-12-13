@@ -1,7 +1,7 @@
 import { Sparkles } from "lucide-react";
 import { DatePicker } from "@/features/calendar/date-picker";
-import { Text } from "@/shared/ui/text";
 import { ProfileAvatar } from "@/services/profile";
+import { Text } from "@/shared/ui/text";
 
 export function Header() {
   return (

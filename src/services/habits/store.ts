@@ -1,6 +1,6 @@
 import { atom } from "jotai";
-import { localAtom } from "@/shared/lib/atom-storage";
 import { selectedDateAtom } from "@/services/profile/store";
+import { localAtom } from "@/shared/lib/atom-storage";
 import type { Habit } from "@/shared/model/types";
 
 /**

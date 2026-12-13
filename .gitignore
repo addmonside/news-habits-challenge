@@ -23,6 +23,7 @@ pnpm-debug.log*
 !.vscode/extensions.json
 .idea
 .DS_Store
+.zed
 
 # test / coverage
 coverage

@@ -1,6 +1,6 @@
 import { useAtomValue } from "jotai";
-import { newsFeedbackAtom } from "./store";
 import { useCallback } from "react";
+import { newsFeedbackAtom } from "./store";
 
 export function useNewsVoteFeedback() {
   const newsFeedback = useAtomValue(newsFeedbackAtom);

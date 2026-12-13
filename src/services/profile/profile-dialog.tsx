@@ -1,31 +1,21 @@
 import { useAtom } from "jotai";
 import { CalendarDays, Search } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { isValidDateKey, todayKey } from "@/shared/lib/date";
+import { useMemo, useState } from "react";
 import { getAge, zodiacSignFromDateKey } from "@/services/horoscope/zodiac";
 import { profileAtom } from "@/services/profile/store";
+import { isValidDateKey, todayKey } from "@/shared/lib/date";
 import { INTERESTS } from "@/shared/model/interests";
 import { Badge, Button, Dialog, Input, Label, Toggle, useToast } from "@/shared/ui/kit";
 
-export function ProfileDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function ProfileDialog({ onClose }: { onClose: () => void }) {
   const [profile, setProfile] = useAtom(profileAtom);
   const { toast } = useToast();
 
-  const [name, setName] = useState("");
-  const [birthDate, setBirthDate] = useState("");
-  const [interests, setInterests] = useState<string[]>([]);
+  const [name, setName] = useState(profile?.name ?? "");
+  const [birthDate, setBirthDate] = useState(profile?.birthDate ?? "");
+  const [interests, setInterests] = useState<string[]>(profile?.interests ?? []);
   const [query, setQuery] = useState("");
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (open) {
-      setName(profile?.name ?? "");
-      setBirthDate(profile?.birthDate ?? "");
-      setInterests(profile?.interests ?? []);
-      setQuery("");
-      setError(null);
-    }
-  }, [open, profile]);
 
   const filteredInterests = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -57,7 +47,7 @@ export function ProfileDialog({ open, onClose }: { open: boolean; onClose: () =>
   }
 
   return (
-    <Dialog open={open} onClose={onClose} title="Профиль" description="Дата рождения и интересы">
+    <Dialog open onClose={onClose} title="Профиль" description="Дата рождения и интересы">
       <div className="space-y-5">
         <div className="space-y-2">
           <Label htmlFor="profile-name">Имя и фамилия</Label>

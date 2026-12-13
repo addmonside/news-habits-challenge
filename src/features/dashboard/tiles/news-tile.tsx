@@ -1,25 +1,25 @@
 import { useAtomValue } from "jotai";
 import { Newspaper, SlidersHorizontal } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Tile } from "@/features/dashboard/tiles/tile";
+import { scoreNews } from "@/services/news/news-adaptation/adaptation";
 import {
   NewsListEmpty,
-  NewsListSkeleton,
   NewsListItem,
+  NewsListSkeleton,
   useNewsList,
 } from "@/services/news/news-list";
+import { useNewsVote, useNewsVoteFeedback } from "@/services/news/news-vote";
+import { usePopup } from "@/services/popup";
 import { profileAtom } from "@/services/profile/store";
 import { Button } from "@/shared/ui/kit";
-import { scoreNews } from "@/services/news/news-adaptation/adaptation";
-import { NewsAdaptationDialog } from "@/services/news/news-adaptation/adaptation-dialog";
-import { useNewsVote, useNewsVoteFeedback } from "@/services/news/news-vote";
 
 export function NewsTile() {
   const profile = useAtomValue(profileAtom);
   const { handleVote } = useNewsVote();
   const { newsFeedback, getNewsFeedbackById } = useNewsVoteFeedback();
   const { data, isLoading, isError, refetch, isFetching } = useNewsList();
-  const [adaptationOpen, setAdaptationOpen] = useState(false);
+  const { openPopup } = usePopup("news-adaptation");
 
   const interests = profile?.interests ?? [];
   const scored = useMemo(
@@ -32,12 +32,7 @@ export function NewsTile() {
       title="Новости"
       icon={<Newspaper className="h-4 w-4" />}
       action={
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => setAdaptationOpen(true)}
-          className="h-8 gap-1.5"
-        >
+        <Button variant="ghost" size="sm" onClick={openPopup} className="h-8 gap-1.5">
           <SlidersHorizontal className="h-3.5 w-3.5" />
           Адаптация
         </Button>
@@ -75,8 +70,6 @@ export function NewsTile() {
           })}
         </ul>
       )}
-
-      <NewsAdaptationDialog open={adaptationOpen} onClose={() => setAdaptationOpen(false)} />
     </Tile>
   );
 }

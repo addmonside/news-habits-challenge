@@ -1,15 +1,13 @@
-import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { relativeDayFromIso } from "@/shared/lib/date";
 import { getInterestLabel } from "@/shared/model/interests";
 import type { NewsFeedback, NewsItem, NewsVote } from "@/shared/model/types";
 import { Badge } from "@/shared/ui/kit";
-import { VoteButton } from "../news-vote/news-vote-button";
 import { NewsVoteBar } from "../news-vote/news-vote-bar";
 
 export interface NewsListItemProps {
   item: NewsItem;
-  feedback?: NewsFeedback; /** Оценка пользователя, если новость уже отмечена. */
-  userInterest?: string; /** Тема из интересов профиля, совпавшая с новостью. */
+  feedback?: NewsFeedback /** Оценка пользователя, если новость уже отмечена. */;
+  userInterest?: string /** Тема из интересов профиля, совпавшая с новостью. */;
   onVote?: (id: string, topics: string[], vote: NewsVote) => void;
 }
 

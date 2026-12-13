@@ -1,6 +1,6 @@
 import { Newspaper } from "lucide-react";
+import { type ReactNode, useMemo } from "react";
 import { Empty } from "@/shared/ui/kit";
-import { useMemo, type ReactNode } from "react";
 
 type Variant = "empty" | "error";
 

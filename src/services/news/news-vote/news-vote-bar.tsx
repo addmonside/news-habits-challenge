@@ -1,6 +1,6 @@
+import { ThumbsDown, ThumbsUp } from "lucide-react";
 import type { NewsFeedback, NewsVote } from "@/shared/model/types";
 import { VoteButton } from "./news-vote-button";
-import { ThumbsDown, ThumbsUp } from "lucide-react";
 
 export function NewsVoteBar({
   id,

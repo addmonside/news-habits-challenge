@@ -1,8 +1,8 @@
-import type { NewsVote } from "@/shared/model/types";
 import { useSetAtom } from "jotai";
-import { voteNewsAtom } from "./store";
-import { useToast } from "@/shared/ui/kit";
 import { useCallback } from "react";
+import type { NewsVote } from "@/shared/model/types";
+import { useToast } from "@/shared/ui/kit";
+import { voteNewsAtom } from "./store";
 
 export function useNewsVote() {
   const { toast } = useToast();
@@ -17,7 +17,7 @@ export function useNewsVote() {
         description: "Подборка пересчитана с учётом оценки",
       });
     },
-    [voteNews],
+    [voteNews, toast],
   );
 
   return { voteNews, handleVote };

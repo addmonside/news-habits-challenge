@@ -7,7 +7,7 @@ import { getInterestLabel } from "@/shared/model/interests";
 import { Badge, Button, Dialog, Separator } from "@/shared/ui/kit";
 import { topicWeightsFromFeedback } from "./adaptation";
 
-export function NewsAdaptationDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function NewsAdaptationDialog({ onClose }: { onClose: () => void }) {
   const profile = useAtomValue(profileAtom);
   const newsFeedback = useAtomValue(newsFeedbackAtom);
   const resetAdaptation = useSetAtom(resetAdaptationAtom);
@@ -30,7 +30,7 @@ export function NewsAdaptationDialog({ open, onClose }: { open: boolean; onClose
 
   return (
     <Dialog
-      open={open}
+      open
       onClose={() => {
         setConfirming(false);
         onClose();

@@ -1,8 +1,8 @@
 import { useAtom, useAtomValue } from "jotai";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { addDays, toDateKey, todayKey } from "@/shared/lib/date";
 import { completionsAtom } from "@/services/habits/store";
 import { selectedDateAtom } from "@/services/profile/store";
+import { addDays, toDateKey, todayKey } from "@/shared/lib/date";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/kit";
 
