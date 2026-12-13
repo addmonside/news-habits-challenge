@@ -1,7 +1,7 @@
 import { useAtomValue } from "jotai";
 import { Dices, RotateCcw } from "lucide-react";
 import { Tile } from "@/features/dashboard/tiles/tile";
-import { diceMessage } from "@/services/dice/dice";
+import { diceMessages } from "@/services/dice/dice";
 import { DiceFace } from "@/services/dice/dice-face";
 import { useDice } from "@/services/dice/use-dice";
 import { selectedDateAtom } from "@/services/profile/store";
@@ -25,13 +25,20 @@ export function DiceTile({ className }: { className?: string }) {
         </button>
 
         {existing ? (
-          <div>
+          <div className="space-y-1.5">
             <p className="text-xs font-medium uppercase tracking-wide text-ink-subtle">
               Напутствие на день
             </p>
-            <Text variant="muted" size="sm" className="mx-auto mt-1 max-w-xs leading-relaxed">
-              {diceMessage(existing.value)}
-            </Text>
+            {diceMessages(existing.value).map((phrase, index) => (
+              <Text
+                key={phrase}
+                variant={index === 0 ? "default" : "muted"}
+                size={index === 0 ? "sm" : "xs"}
+                className="mx-auto max-w-xs leading-relaxed"
+              >
+                {phrase}
+              </Text>
+            ))}
           </div>
         ) : (
           <Text variant="muted" size="sm" className="mx-auto max-w-xs leading-relaxed">

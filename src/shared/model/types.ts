@@ -49,4 +49,6 @@ export interface HoroscopeEntry {
   date: string;
   text: string;
   signId: string;
+  /** `remote` — внешний RSS, `local` — локальный развлекательный текст. */
+  source?: "remote" | "local";
 }

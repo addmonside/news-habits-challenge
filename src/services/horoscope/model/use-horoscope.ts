@@ -1,14 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
-import { selectedDateAtom } from "@/services/profile/store";
-import { fetchHoroscope } from "@/shared/api/horoscope";
-import { zodiacSignAtom } from "./store";
+import { profileZodiacSignAtom, selectedDateAtom } from "@/services/profile/store";
+import { fetchHoroscope } from "../api/horoscope";
 
 const ONE_HOUR = 1000 * 60 * 60;
 
 /** Гороскоп на выбранную дату для знака из профиля. */
 export function useHoroscope() {
-  const sign = useAtomValue(zodiacSignAtom);
+  const sign = useAtomValue(profileZodiacSignAtom);
   const date = useAtomValue(selectedDateAtom);
 
   return useQuery({

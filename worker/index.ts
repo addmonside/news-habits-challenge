@@ -11,7 +11,7 @@
 const DEFAULT_ALLOWED_HOSTS = [
   "habr.com",
   "nplus1.ru",
-  "www.kommersant.ru",
+  "ria.ru",
   "www.interfax.ru",
   "tass.ru",
   "subscribe.ru",

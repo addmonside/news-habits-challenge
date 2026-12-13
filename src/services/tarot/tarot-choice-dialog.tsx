@@ -142,6 +142,11 @@ export function TarotChoiceDialog({
       <span className="mt-2 block" aria-live="polite">
         {caption.description}
       </span>
+      {stage === "picked" && revealed ? (
+        <span className="mt-1 block text-xs text-ink-subtle">
+          Карта сохранена за выбранный день. Новую можно вытянуть при смене дня или после сброса.
+        </span>
+      ) : null}
     </span>
   );
 

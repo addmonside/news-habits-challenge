@@ -2,6 +2,7 @@ import { cn } from "cn";
 import { Balloon } from "lucide-react";
 import { type HTMLAttributes, type ReactNode, useState } from "react";
 import {
+  badgeVariants,
   Popover,
   PopoverContent,
   PopoverDescription,
@@ -28,21 +29,24 @@ function TileRoot({ title, icon, action, entertainment, className, children }: T
       className={cn("glass flex h-full flex-col rounded-2xl p-5 shadow-card", className)}
       aria-label={title}
     >
-      <header className="mb-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 justify-center">
-          {icon ? (
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-soft text-accent">
-              {icon}
-            </span>
-          ) : null}
-          <div className="flex flex-col">
-            <Text as="h2" variant="dashboard-tile-title">
-              {title}
-            </Text>
+      <header className="mb-4 flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 justify-center">
+            {icon ? (
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                {icon}
+              </span>
+            ) : null}
+            <div className="flex flex-col">
+              <Text as="h2" variant="dashboard-tile-title">
+                {title}
+              </Text>
+            </div>
           </div>
+          {action ? <div className="flex items-center gap-2">{action}</div> : null}
         </div>
-        <div className="flex items-center gap-2">
-          {entertainment ? (
+        {entertainment ? (
+          <div className="flex">
             <Popover
               open={hintOpen}
               onOpenChange={(next, details) => {
@@ -57,20 +61,23 @@ function TileRoot({ title, icon, action, entertainment, className, children }: T
                 delay={120}
                 closeDelay={120}
                 aria-label="Развлекательный контент: что это значит"
-                className="flex size-6 shrink-0 cursor-help items-center justify-center rounded-full border border-border/70 bg-accent-softer text-accent transition-colors hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className={cn(
+                  badgeVariants({ variant: "dashboard-entertainment" }),
+                  "shrink-0 cursor-help whitespace-nowrap transition-colors hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                )}
               >
-                <Balloon className="size-4" aria-hidden />
+                <Balloon className="size-3.5" aria-hidden />
+                <span>Развлекательный контент</span>
               </PopoverTrigger>
-              <PopoverContent side="bottom" align="end" sideOffset={8} className="w-64 gap-1 p-3">
+              <PopoverContent side="bottom" align="start" sideOffset={8} className="w-64 gap-1 p-3">
                 <PopoverTitle className="text-xs">Развлекательный контент</PopoverTitle>
                 <PopoverDescription className="text-xs leading-snug text-ink-muted">
                   Не предсказание и не факт — для настроения.
                 </PopoverDescription>
               </PopoverContent>
             </Popover>
-          ) : null}
-          {action}
-        </div>
+          </div>
+        ) : null}
       </header>
       {children}
     </section>

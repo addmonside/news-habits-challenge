@@ -29,5 +29,8 @@ pnpm-debug.log*
 coverage
 storybook-static
 
+# playwright / agent screenshots
+.playwright-mcp
+
 # cloudflare workers
 .wrangler

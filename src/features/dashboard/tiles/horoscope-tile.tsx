@@ -1,13 +1,14 @@
 import { useAtomValue } from "jotai";
 import { MoonStar } from "lucide-react";
 import { Tile } from "@/features/dashboard/tiles/tile";
-import { useHoroscope, zodiacSignAtom } from "@/services/horoscope";
+import { useHoroscope } from "@/services/horoscope";
+import { profileZodiacSignAtom } from "@/services/profile/store";
 import { Empty, Skeleton } from "@/shared/ui/kit";
 
 const SILENCE = "Звёзды молчат: эту информацию предпочли скрыть от вас.";
 
 export function HoroscopeTile({ className }: { className?: string }) {
-  const sign = useAtomValue(zodiacSignAtom);
+  const sign = useAtomValue(profileZodiacSignAtom);
   const { data, isLoading, isError } = useHoroscope();
 
   return (

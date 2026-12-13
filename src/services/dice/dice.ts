@@ -40,8 +40,34 @@ export const DICE_MESSAGES: string[] = [
   "Завершите начатое — и получите заслуженный отдых.",
 ];
 
+/** Дополнительные хвалебные фразы: выбираются детерминированно по значению. */
+export const DICE_PRAISES: readonly string[] = [
+  "Вы справляетесь лучше, чем сами замечаете.",
+  "Ваша энергия сегодня на хорошей волне.",
+  "Вы умеете находить опору в простых вещах.",
+  "В вас есть и смелость, и мягкость — отличное сочетание.",
+  "Сегодня вы имеете право гордиться собой.",
+  "Ваши старания видны, даже если результат ещё в пути.",
+  "Вы умеете быть благодарным человеком — и это ценно.",
+  "У вас есть хорошая идея, которой стоит довериться.",
+  "Вы выбираете движение, а не сожаление.",
+  "Ваша внимательность сегодня — суперсила.",
+  "Вы делаете этот день немного лучше уже тем, что вы здесь.",
+  "У вас получается больше, чем кажется со стороны.",
+];
+
 /** Сообщение по значению броска (1..32). */
 export function diceMessage(value: number): string {
   const index = Math.min(Math.max(value, 1), DICE_SIDES) - 1;
   return DICE_MESSAGES[index];
+}
+
+/** Результат броска: основное напутствие и несколько хвалебных фраз. */
+export function diceMessages(value: number): string[] {
+  const safeValue = Math.min(Math.max(value, 1), DICE_SIDES);
+  const primary = diceMessage(safeValue);
+  const start = (safeValue * 3) % DICE_PRAISES.length;
+  const second = DICE_PRAISES[start];
+  const third = DICE_PRAISES[(start + 5) % DICE_PRAISES.length];
+  return [primary, second, third];
 }

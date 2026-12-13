@@ -1,9 +1,9 @@
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { CalendarDays, Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { getAge, zodiacSignFromDateKey } from "@/services/horoscope/zodiac";
-import { profileAtom } from "@/services/profile/store";
+import { profileAgeAtom, profileAtom, profileZodiacSignAtom } from "@/services/profile/store";
 import { isValidDateKey, todayKey } from "@/shared/lib/date";
+import { pluralYears } from "@/shared/lib/text";
 import { INTERESTS } from "@/shared/model/interests";
 import { Badge, Button, Dialog, Input, Label, Toggle, useToast } from "@/shared/ui/kit";
 
@@ -23,8 +23,8 @@ export function ProfileDialog({ onClose }: { onClose: () => void }) {
     return INTERESTS.filter((interest) => interest.label.toLowerCase().includes(q));
   }, [query]);
 
-  const sign = birthDate && isValidDateKey(birthDate) ? zodiacSignFromDateKey(birthDate) : null;
-  const age = birthDate && isValidDateKey(birthDate) ? getAge(birthDate, todayKey()) : null;
+  const sign = useAtomValue(profileZodiacSignAtom);
+  const age = useAtomValue(profileAgeAtom);
 
   function toggleInterest(id: string) {
     setInterests((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -77,7 +77,7 @@ export function ProfileDialog({ onClose }: { onClose: () => void }) {
             <div className="flex items-center gap-2 pt-1">
               <Badge variant="secondary" className="gap-1">
                 <CalendarDays className="h-3 w-3" />
-                {age} {age % 10 === 1 && age % 100 !== 11 ? "год" : "лет"}
+                {age} {pluralYears(age)}
               </Badge>
               <Badge variant="muted">
                 {sign.symbol} {sign.name}

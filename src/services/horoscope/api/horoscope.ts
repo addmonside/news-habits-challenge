@@ -1,17 +1,19 @@
+import { localHoroscope } from "@/services/horoscope/model/horoscopes";
+import { fetchText } from "@/shared/api/http";
+import { parseFeed } from "@/shared/api/rss";
 import { horoscopeArchiveUrl, horoscopeRssUrl, resolveHoroscopeSource } from "@/shared/model/env";
 import type { HoroscopeEntry } from "@/shared/model/types";
 import { ZODIAC_SIGNS } from "@/shared/model/zodiac-signs";
-import { fetchText } from "./http";
-import { parseFeed } from "./rss";
 
 /**
- * Гороскоп — реальный источник (по умолчанию Horo.Ru, рассылка subscribe.ru),
- * отдельная ежедневная лента на каждый знак зодиака. Шаблоны URL и кодировка
- * задаются в env: VITE_HOROSCOPE_RSS_URL, VITE_HOROSCOPE_ARCHIVE_URL,
- * VITE_HOROSCOPE_ENCODING.
+ * Гороскоп — развлекательный контент. Если в env задан внешний RSS
+ * (VITE_HOROSCOPE_*), он используется как источник; при отсутствии или ошибке
+ * показывается локальный детерминированный текст для знака и даты.
  */
 
 const HOROSCOPE_SOURCE = resolveHoroscopeSource();
+/** Внешний источник не должен задерживать появление локального гороскопа. */
+const HOROSCOPE_REMOTE_TIMEOUT_MS = 4_000;
 
 function signCode(signId: string): string {
   const sign = ZODIAC_SIGNS.find((item) => item.id === signId);
@@ -45,6 +47,7 @@ async function fromRss(signId: string, dateKey: string): Promise<string | null> 
   const xml = await fetchText(
     horoscopeRssUrl(HOROSCOPE_SOURCE, signCode(signId)),
     HOROSCOPE_SOURCE.encoding,
+    HOROSCOPE_REMOTE_TIMEOUT_MS,
   );
   const entries = parseFeed(xml);
   for (const entry of entries) {
@@ -62,6 +65,7 @@ async function fromArchive(signId: string, dateKey: string): Promise<string | nu
   const html = await fetchText(
     horoscopeArchiveUrl(HOROSCOPE_SOURCE, signCode(signId), year),
     HOROSCOPE_SOURCE.encoding,
+    HOROSCOPE_REMOTE_TIMEOUT_MS,
   );
 
   const linkPattern = /href="([^"]*\/(\d{4})(\d{2})\/(\d{2})\d{6}\.html)"/g;
@@ -77,23 +81,33 @@ async function fromArchive(signId: string, dateKey: string): Promise<string | nu
   }
   if (!issueUrl) return null;
 
-  const issueHtml = await fetchText(issueUrl, HOROSCOPE_SOURCE.encoding);
+  const issueHtml = await fetchText(
+    issueUrl,
+    HOROSCOPE_SOURCE.encoding,
+    HOROSCOPE_REMOTE_TIMEOUT_MS,
+  );
   const marker = issueHtml.search(/\([сc]\)\s*Horo\.Ru/i);
   if (marker === -1) return null;
   const text = cleanHoroscopeText(issueHtml.slice(marker));
   return text || null;
 }
 
-/** Возвращает гороскоп на указанную дату или null (звёзды молчат). */
-export async function fetchHoroscope(
-  signId: string,
-  dateKey: string,
-): Promise<HoroscopeEntry | null> {
+/**
+ * Возвращает гороскоп на указанную дату. Внешний источник опционален:
+ * при любой ошибке используется локальный развлекательный текст.
+ */
+export async function fetchHoroscope(signId: string, dateKey: string): Promise<HoroscopeEntry> {
+  let remoteText: string | null = null;
   try {
-    const text = (await fromRss(signId, dateKey)) ?? (await fromArchive(signId, dateKey));
-    if (!text) return null;
-    return { date: dateKey, text, signId };
+    remoteText = (await fromRss(signId, dateKey)) ?? (await fromArchive(signId, dateKey));
   } catch {
-    return null;
+    remoteText = null;
   }
+
+  return {
+    date: dateKey,
+    signId,
+    text: remoteText ?? localHoroscope(signId, dateKey),
+    source: remoteText ? "remote" : "local",
+  };
 }

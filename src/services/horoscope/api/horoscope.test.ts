@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { cleanHoroscopeText } from "./horoscope";
+import { localHoroscope } from "@/services/horoscope/model/horoscopes";
+import { cleanHoroscopeText, fetchHoroscope } from "./horoscope";
 
 describe("cleanHoroscopeText", () => {
   it("извлекает текст из описания RSS", () => {
@@ -14,5 +15,11 @@ describe("cleanHoroscopeText", () => {
     const raw =
       "(C) Horo.Ru Овен. Ежедневный Любовный Гороскоп 12 декабря / 11 декабря Сегодня <b>удачный</b> день. Любовный гороскоп для других знаков зодиака ...";
     expect(cleanHoroscopeText(raw)).toBe("Сегодня удачный день.");
+  });
+
+  it("возвращает локальный развлекательный fallback без источника", async () => {
+    const entry = await fetchHoroscope("leo", "2026-12-13");
+    expect(entry.text).toBe(localHoroscope("leo", "2026-12-13"));
+    expect(entry.source).toBe("local");
   });
 });

@@ -9,7 +9,7 @@
  */
 
 const DEV_PROXY_ENDPOINT = "/api/fetch";
-const REQUEST_TIMEOUT_MS = 15_000;
+const REQUEST_TIMEOUT_MS = 8_000;
 
 export class FetchError extends Error {
   constructor(message: string) {
@@ -26,8 +26,12 @@ function proxyEndpoint(url: string): string {
   return template.replace("{url}", encodeURIComponent(url));
 }
 
-export async function fetchText(url: string, encoding = "utf-8"): Promise<string> {
-  const signal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+export async function fetchText(
+  url: string,
+  encoding = "utf-8",
+  timeoutMs = REQUEST_TIMEOUT_MS,
+): Promise<string> {
+  const signal = AbortSignal.timeout(timeoutMs);
   const response = import.meta.env.DEV
     ? await fetch(`${DEV_PROXY_ENDPOINT}?${new URLSearchParams({ url, encoding }).toString()}`, {
         signal,

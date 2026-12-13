@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { diceMessage } from "@/services/dice/dice";
+import { diceMessages } from "@/services/dice/dice";
 import { DiceGameDialog } from "./dice-game-dialog";
 
 const DIE_NAME = /Кубик — осталось нажатий/;
@@ -84,7 +84,9 @@ describe("DiceGameDialog", () => {
     expect(value).toBeGreaterThanOrEqual(1);
     expect(value).toBeLessThanOrEqual(32);
     expect(screen.getByText("Ваш результат")).toBeInTheDocument();
-    expect(screen.getByText(diceMessage(value))).toBeInTheDocument();
+    for (const phrase of diceMessages(value)) {
+      expect(screen.getByText(phrase)).toBeInTheDocument();
+    }
 
     fireEvent.click(screen.getByRole("button", { name: "Готово" }));
     expect(onClose).toHaveBeenCalled();
@@ -114,7 +116,9 @@ describe("DiceGameDialog", () => {
     render(<DiceGameDialog value={7} onClose={onClose} />);
 
     expect(screen.getByText("Ваш результат")).toBeInTheDocument();
-    expect(screen.getByText(diceMessage(7))).toBeInTheDocument();
+    for (const phrase of diceMessages(7)) {
+      expect(screen.getByText(phrase)).toBeInTheDocument();
+    }
     expect(screen.queryByRole("button", { name: DIE_NAME })).not.toBeInTheDocument();
     expect(screen.queryByText(/Нажмите на кубик/)).not.toBeInTheDocument();
 

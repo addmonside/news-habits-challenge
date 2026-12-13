@@ -7,7 +7,7 @@ afterEach(cleanup);
 const hintName = "Развлекательный контент: что это значит";
 
 describe("Tile", () => {
-  it("показывает только шарик вместо плашки «Развлекательный контент»", () => {
+  it("показывает видимую плашку «Развлекательный контент»", () => {
     render(
       <Tile title="Таро" entertainment>
         <p>контент</p>
@@ -17,8 +17,7 @@ describe("Tile", () => {
     const trigger = screen.getByRole("button", { name: hintName });
 
     expect(trigger).toHaveClass("cursor-help");
-    // Текст плашки в заголовке больше не рендерится.
-    expect(screen.queryByText("Развлекательный контент")).not.toBeInTheDocument();
+    expect(trigger).toHaveTextContent("Развлекательный контент");
   });
 
   it("раскрывает тултип по клику", () => {

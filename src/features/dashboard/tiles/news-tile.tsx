@@ -66,6 +66,7 @@ export function NewsTile({ className }: { className?: string }) {
                   item={item}
                   feedback={getNewsFeedbackById(item.id)}
                   userInterest={userInterest}
+                  reasons={item.reasons}
                   onVote={handleVote}
                 />
               );

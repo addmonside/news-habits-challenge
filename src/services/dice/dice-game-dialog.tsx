@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { diceMessage } from "@/services/dice/dice";
+import { diceMessages } from "@/services/dice/dice";
 import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
 import { Badge, Button, Dialog } from "@/shared/ui/kit";
 import { DiceFace } from "./dice-face";
@@ -29,15 +29,24 @@ function EntertainmentDescription({ hint }: { hint: string }) {
   );
 }
 
-/** Финальный экран: значение, напутствие и кнопка «Готово». */
+/** Финальный экран: значение, напутствие и хвалебные фразы. */
 function DiceResultScene({ value }: { value: number }) {
+  const [primary, ...praises] = diceMessages(value);
+
   return (
     <div
       aria-live="polite"
       className="absolute inset-0 flex animate-dice-land flex-col items-center justify-center gap-5 px-4 text-center"
     >
       <DiceFace value={value} className="h-24 w-24 sm:h-28 sm:w-28" textClassName="text-5xl" />
-      <p className="mx-auto max-w-md text-base leading-relaxed text-ink">{diceMessage(value)}</p>
+      <div className="mx-auto max-w-md space-y-2">
+        <p className="text-base leading-relaxed text-ink">{primary}</p>
+        <ul className="space-y-1 text-sm text-ink-muted">
+          {praises.map((phrase) => (
+            <li key={phrase}>{phrase}</li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

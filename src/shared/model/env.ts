@@ -84,9 +84,11 @@ export function parseHoroscopeSource(
   const archiveUrl = rawArchiveUrl.trim();
   const encoding = rawEncoding.trim() || "koi8-r";
 
+  // Внешний источник опционален: без него приложение использует локальный гороскоп.
+  if (!rssUrl && !archiveUrl) return null;
   if (!rssUrl || !archiveUrl) {
     console.error(
-      "[env] VITE_HOROSCOPE_RSS_URL / VITE_HOROSCOPE_ARCHIVE_URL не заданы — гороскоп недоступен.",
+      "[env] VITE_HOROSCOPE_RSS_URL / VITE_HOROSCOPE_ARCHIVE_URL должны быть заданы вместе.",
     );
     return null;
   }

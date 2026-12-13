@@ -8,10 +8,22 @@ export interface NewsListItemProps {
   item: NewsItem;
   feedback?: NewsFeedback /** Оценка пользователя, если новость уже отмечена. */;
   userInterest?: string /** Тема из интересов профиля, совпавшая с новостью. */;
+  /** Причины, которые подняли новость в подборке (из scoreNews). */
+  reasons?: string[];
   onVote?: (id: string, topics: string[], vote: NewsVote) => void;
 }
 
-export function NewsListItem({ item, feedback, userInterest, onVote }: NewsListItemProps) {
+/** Короткая причина выбора: сначала оценки, затем интерес, потом общая лента. */
+function reasonLabel(userInterest: string | undefined, reasons: string[] | undefined): string {
+  const feedbackReason = reasons?.find((reason) => reason.startsWith("вы отметили"));
+  if (feedbackReason) return feedbackReason;
+  if (userInterest) return `интерес: ${getInterestLabel(userInterest)}`;
+  return reasons?.[0] ?? "Общая лента";
+}
+
+export function NewsListItem({ item, feedback, userInterest, reasons, onVote }: NewsListItemProps) {
+  const label = reasonLabel(userInterest, reasons);
+
   return (
     <li className="group rounded-xl border border-border/60 bg-white/50 p-3 transition-colors hover:bg-white/80">
       <div className="flex items-start justify-between gap-2">
@@ -32,8 +44,11 @@ export function NewsListItem({ item, feedback, userInterest, onVote }: NewsListI
           {item.source}
           {item.publishedAt ? ` · ${relativeDayFromIso(item.publishedAt)}` : ""}
         </span>
-        <Badge variant={userInterest ? "secondary" : "muted"}>
-          {userInterest ? getInterestLabel(userInterest) : "Общая лента"}
+        <Badge
+          variant={userInterest || reasons?.length ? "secondary" : "muted"}
+          title={reasons?.length ? reasons.join("; ") : undefined}
+        >
+          {label}
         </Badge>
       </div>
     </li>

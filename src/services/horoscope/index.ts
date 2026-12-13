@@ -1,3 +1,2 @@
-export * from "./store";
-export * from "./use-horoscope";
-export * from "./zodiac";
+export * from "../profile/zodiac";
+export * from "./model/use-horoscope";
