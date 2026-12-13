@@ -127,12 +127,11 @@ export function TarotChoiceDialog({
 
   function handlePick(cardId: string) {
     dispatch({ type: "pick", cardId });
+    // Карта считается вытянутой сразу: закрытие диалога не должно терять выбор.
+    onPick?.(cardId);
   }
 
   function handleConfirm() {
-    if (!state.pickedCardId) return;
-    // Просмотр уже сохранённой карты: onPick не передан, повторной записи нет.
-    onPick?.(state.pickedCardId);
     onClose();
   }
 

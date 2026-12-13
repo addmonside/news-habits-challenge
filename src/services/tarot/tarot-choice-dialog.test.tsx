@@ -41,7 +41,7 @@ describe("TarotChoiceDialog", () => {
     expect(screen.getByText("Выберите карту, чтобы узнать, что вас ждёт.")).toBeInTheDocument();
   });
 
-  it("сохраняет выбор только по кнопке «Готово»", () => {
+  it("сохраняет выбор сразу после выбора карты, «Готово» закрывает диалог", () => {
     const { onPick, onClose } = renderDialog();
 
     fireEvent.click(screen.getByRole("button", { name: "Перемешать колоду и вытянуть три карты" }));
@@ -53,11 +53,12 @@ describe("TarotChoiceDialog", () => {
 
     expect(screen.getByText(cards[1].name)).toBeInTheDocument();
     expect(screen.getByText(cards[1].description)).toBeInTheDocument();
-    expect(onPick).not.toHaveBeenCalled();
+    expect(onPick).toHaveBeenCalledWith(cards[1].id);
+    expect(onClose).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole("button", { name: "Готово" }));
 
-    expect(onPick).toHaveBeenCalledWith(cards[1].id);
+    expect(onPick).toHaveBeenCalledTimes(1);
     expect(onClose).toHaveBeenCalled();
   });
 

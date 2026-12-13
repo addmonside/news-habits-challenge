@@ -23,9 +23,11 @@ export function ProfilePersonalFields({
   onNameChange,
   onBirthDateChange,
 }: ProfilePersonalFieldsProps) {
-  const hasValidBirthDate = birthDate !== "" && isValidDateKey(birthDate);
-  const age = hasValidBirthDate ? getAge(birthDate, todayKey()) : null;
-  const sign = hasValidBirthDate ? zodiacSignFromDateKey(birthDate) : null;
+  const today = todayKey();
+  // Будущую дату не показываем как возраст: иначе превью рисует «-4 лет».
+  const hasPreviewBirthDate = birthDate !== "" && isValidDateKey(birthDate) && birthDate <= today;
+  const age = hasPreviewBirthDate ? getAge(birthDate, today) : null;
+  const sign = hasPreviewBirthDate ? zodiacSignFromDateKey(birthDate) : null;
 
   return (
     <div className="space-y-5">
@@ -60,7 +62,7 @@ export function ProfilePersonalFields({
               {sign.symbol} {sign.name}
             </Badge>
           </div>
-        ) : (
+        ) : error ? null : (
           <p className="text-xs text-ink-subtle">{AGE_PLACEHOLDER}</p>
         )}
       </div>
