@@ -1,6 +1,6 @@
 import { cn } from "cn";
+import { diceMessage } from "@/services/dice/dice";
 import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
-import { diceMessage } from "@/shared/model/dice";
 import { Badge, Button, Dialog } from "@/shared/ui/kit";
 import { DiceFace } from "./dice-face";
 import { DIE_CLICKS_TO_FINISH, SCREEN_CLICKS_TO_FINISH } from "./dice-game-physics";

@@ -1,10 +1,10 @@
 import { useAtomValue } from "jotai";
 import { Dices, RotateCcw } from "lucide-react";
 import { Tile } from "@/features/dashboard/tiles/tile";
+import { diceMessage } from "@/services/dice/dice";
 import { DiceFace } from "@/services/dice/dice-face";
 import { useDice } from "@/services/dice/use-dice";
 import { selectedDateAtom } from "@/services/profile/store";
-import { diceMessage } from "@/shared/model/dice";
 import { Button } from "@/shared/ui/kit";
 import { Text } from "@/shared/ui/text";
 

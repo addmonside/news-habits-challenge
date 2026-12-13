@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { diceMessage } from "@/shared/model/dice";
+import { diceMessage } from "@/services/dice/dice";
 import { DiceGameDialog } from "./dice-game-dialog";
 
 const DIE_NAME = /Кубик — осталось нажатий/;

@@ -1,4 +1,4 @@
-import { DICE_SIDES } from "@/shared/model/dice";
+import { DICE_SIDES } from "@/services/dice/dice";
 
 /**
  * Чистая физика игры с кубиком: положение, скорость, отскоки и ускорение.
