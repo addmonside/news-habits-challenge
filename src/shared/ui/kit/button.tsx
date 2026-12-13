@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "cn";
 import type { ButtonHTMLAttributes } from "react";
-import { cn } from "@/shared/lib/utils";
 
 /** Иконочные действия строки: на мобильных видны всегда, на десктопе — по наведению. */
 const rowActionVisibility =

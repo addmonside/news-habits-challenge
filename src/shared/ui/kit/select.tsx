@@ -1,5 +1,5 @@
+import { cn } from "cn";
 import type { SelectHTMLAttributes } from "react";
-import { cn } from "@/shared/lib/utils";
 
 export function Select({ className, children, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (

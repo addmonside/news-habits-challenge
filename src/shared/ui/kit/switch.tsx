@@ -1,5 +1,5 @@
+import { cn } from "cn";
 import type { ButtonHTMLAttributes } from "react";
-import { cn } from "@/shared/lib/utils";
 
 export function Switch({
   checked,

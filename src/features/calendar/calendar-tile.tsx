@@ -1,9 +1,9 @@
+import { cn } from "cn";
 import { useAtom, useAtomValue } from "jotai";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { completionsAtom } from "@/services/habits/store";
 import { selectedDateAtom } from "@/services/profile/store";
 import { addDays, toDateKey, todayKey } from "@/shared/lib/date";
-import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/kit";
 
 const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];

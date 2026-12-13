@@ -1,6 +1,6 @@
+import { cn } from "cn";
 import { type CSSProperties, useEffect, useReducer, useRef, useState } from "react";
 import { useReducedMotion } from "@/shared/lib/use-reduced-motion";
-import { cn } from "@/shared/lib/utils";
 import type { TarotCard } from "@/shared/model/tarot-cards";
 import { Badge, Button, Dialog } from "@/shared/ui/kit";
 import { TarotCardFace } from "./tarot-card-face";

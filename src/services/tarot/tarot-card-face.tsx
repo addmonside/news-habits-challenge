@@ -1,4 +1,4 @@
-import { cn } from "@/shared/lib/utils";
+import { cn } from "cn";
 import { type TarotCard, tarotImagePath } from "@/shared/model/tarot-cards";
 
 /** Лицо карты Таро: рубашка или изображение, если карта уже открыта. */

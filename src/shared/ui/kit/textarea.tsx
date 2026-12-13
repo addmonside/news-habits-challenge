@@ -1,5 +1,5 @@
+import { cn } from "cn";
 import type { TextareaHTMLAttributes } from "react";
-import { cn } from "@/shared/lib/utils";
 
 export function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (

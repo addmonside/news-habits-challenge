@@ -1,7 +1,7 @@
+import { cn } from "cn";
 import { X } from "lucide-react";
 import { type ReactNode, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { cn } from "@/shared/lib/utils";
 import { MaxWidthContainer } from "./max-width-container";
 
 /** Положение кнопки закрытия внутри диалога. */

@@ -1,5 +1,5 @@
+import { cn } from "cn";
 import type { InputHTMLAttributes } from "react";
-import { cn } from "@/shared/lib/utils";
 
 export function Input({ className, type, ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return (

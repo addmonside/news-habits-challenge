@@ -1,6 +1,6 @@
+import { cn } from "cn";
 import { Balloon } from "lucide-react";
 import { type HTMLAttributes, type ReactNode, useState } from "react";
-import { cn } from "@/shared/lib/utils";
 import {
   Popover,
   PopoverContent,
