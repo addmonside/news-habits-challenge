@@ -14,6 +14,8 @@ const badgeVariants = cva(
         warning: "border-transparent bg-warning-soft text-warning",
         error: "border-transparent bg-error-soft text-error",
         muted: "border-transparent bg-accent-softer text-ink-subtle",
+        "dashboard-entertainment":
+          "border-transparent bg-accent-softer text-ink-subtle text-2xs gap-1 [&_svg]:size-3",
       },
     },
     defaultVariants: {

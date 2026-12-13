@@ -20,21 +20,23 @@ export function Tile({ title, icon, action, entertainment, className, children }
       className={cn("glass flex flex-col rounded-2xl p-5 shadow-card", className)}
       aria-label={title}
     >
-      <header className="mb-4 flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2.5">
+      <header className="mb-4 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 justify-center">
           {icon ? (
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-soft text-accent">
               {icon}
             </span>
           ) : null}
-          <Text as="h2" variant="dashboard-tile-title">
-            {title}
-          </Text>
+          <div className="flex flex-col">
+            <Text as="h2" variant="dashboard-tile-title">
+              {title}
+            </Text>
+          </div>
         </div>
         <div className="flex items-center gap-2">
           {entertainment ? (
-            <Badge variant="muted" className="gap-1">
-              <Sparkles className="h-3 w-3" />
+            <Badge variant="dashboard-entertainment">
+              <Sparkles />
               Развлекательный контент
             </Badge>
           ) : null}
