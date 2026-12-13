@@ -92,12 +92,12 @@ export function DiceTile({ className }: { className?: string }) {
               })
             }
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw />
             Сбросить результат
           </Button>
         ) : (
           <Button onClick={roll} disabled={rolling}>
-            <Dices className="h-4 w-4" />
+            <Dices />
             {rolling ? "Бросаем…" : "Бросить кубик"}
           </Button>
         )}

@@ -1,28 +1,19 @@
 import { useAtomValue, useSetAtom } from "jotai";
-import { Flame, ListChecks, Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { ListChecks, Plus } from "lucide-react";
+import { type KeyboardEvent, useState } from "react";
 import { Tile } from "@/features/dashboard/tiles/tile";
+import { HabitsItem } from "@/services/habits/habits-item";
+import { HabitsStats } from "@/services/habits/habits-stats";
 import {
   addHabitAtom,
   completionsAtom,
   habitsAtom,
   removeHabitAtom,
+  renameHabitAtom,
   toggleHabitAtom,
 } from "@/services/habits/store";
 import { selectedDateAtom } from "@/services/profile/store";
-import { addDays } from "@/shared/lib/date";
-import { cn } from "@/shared/lib/utils";
-import { Button, Empty, Input, Progress } from "@/shared/ui/kit";
-
-function currentStreak(completions: Record<string, string[]>, endKey: string): number {
-  let streak = 0;
-  let key = endKey;
-  while ((completions[key]?.length ?? 0) > 0) {
-    streak += 1;
-    key = addDays(key, -1);
-  }
-  return streak;
-}
+import { Button, Empty, Input } from "@/shared/ui/kit";
 
 export function HabitsTile({ className }: { className?: string }) {
   const habits = useAtomValue(habitsAtom);
@@ -30,20 +21,39 @@ export function HabitsTile({ className }: { className?: string }) {
   const date = useAtomValue(selectedDateAtom);
   const addHabit = useSetAtom(addHabitAtom);
   const removeHabit = useSetAtom(removeHabitAtom);
+  const renameHabit = useSetAtom(renameHabitAtom);
   const toggleHabit = useSetAtom(toggleHabitAtom);
-  const [title, setTitle] = useState("");
+
+  const [draftOpen, setDraftOpen] = useState(false);
+  const [draftTitle, setDraftTitle] = useState("");
 
   const completedIds = completions[date] ?? [];
-  const done = habits.filter((h) => completedIds.includes(h.id)).length;
-  const total = habits.length;
-  const percent = total === 0 ? 0 : Math.round((done / total) * 100);
-  const streak = currentStreak(completions, date);
+  const draftVisible = habits.length > 0 || draftOpen;
 
-  function handleAdd() {
-    const value = title.trim();
-    if (!value) return;
-    addHabit(value);
-    setTitle("");
+  function startDraft() {
+    setDraftOpen(true);
+  }
+
+  function commitDraft() {
+    const value = draftTitle.trim();
+    if (value) addHabit(value);
+    setDraftTitle("");
+    setDraftOpen(false);
+  }
+
+  function cancelDraft() {
+    setDraftTitle("");
+    setDraftOpen(false);
+  }
+
+  function handleDraftKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      commitDraft();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      cancelDraft();
+    }
   }
 
   return (
@@ -52,63 +62,46 @@ export function HabitsTile({ className }: { className?: string }) {
       title="Привычки"
       icon={<ListChecks className="h-4 w-4" />}
       action={
-        streak > 0 ? (
-          <span className="flex items-center gap-1 text-xs font-medium text-warning">
-            <Flame className="h-3.5 w-3.5" />
-            {streak} {streak % 10 === 1 && streak % 100 !== 11 ? "день" : "дней"}
-          </span>
-        ) : null
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={startDraft}
+          aria-label="Добавить привычку"
+          className="h-8 w-8 rounded-xl"
+        >
+          <Plus className="h-4 w-4" />
+        </Button>
       }
     >
-      <Tile.Content className="space-y-4">
-        {habits.length > 0 ? (
-          <>
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs text-ink-muted">
-                <span>
-                  {done} из {total} выполнено
-                </span>
-                <span>{percent}%</span>
-              </div>
-              <Progress value={percent} />
-            </div>
-
-            <ul className="space-y-1">
-              {habits.map((habit) => {
-                const checked = completedIds.includes(habit.id);
-                return (
-                  <li
-                    key={habit.id}
-                    className="group flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-white/60"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => toggleHabit({ date, habitId: habit.id })}
-                      aria-label={`Отметить «${habit.title}»`}
-                      className="h-5 w-5 shrink-0 cursor-pointer rounded accent-success"
-                    />
-                    <span
-                      className={cn(
-                        "flex-1 text-sm",
-                        checked ? "text-ink-subtle line-through" : "text-ink",
-                      )}
-                    >
-                      {habit.title}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => removeHabit(habit.id)}
-                      aria-label="Удалить привычку"
-                      className="flex h-7 w-7 items-center justify-center rounded-lg text-ink-subtle opacity-0 transition-opacity hover:bg-error-soft hover:text-error focus-visible:opacity-100 group-hover:opacity-100"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </>
+      <Tile.Content>
+        {draftVisible ? (
+          <ul className="space-y-1">
+            {habits.map((habit) => (
+              <HabitsItem
+                key={habit.id}
+                habit={habit}
+                checked={completedIds.includes(habit.id)}
+                onToggle={() => toggleHabit({ date, habitId: habit.id })}
+                onRename={(title) => renameHabit({ id: habit.id, title })}
+                onRemove={() => removeHabit(habit.id)}
+              />
+            ))}
+            {draftOpen ? (
+              <li>
+                <Input
+                  autoFocus
+                  value={draftTitle}
+                  onChange={(event) => setDraftTitle(event.target.value)}
+                  onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest" })}
+                  onBlur={commitDraft}
+                  onKeyDown={handleDraftKeyDown}
+                  placeholder="Новая привычка…"
+                  aria-label="Название новой привычки"
+                  maxLength={80}
+                />
+              </li>
+            ) : null}
+          </ul>
         ) : (
           <Empty
             icon={<ListChecks className="h-6 w-6" />}
@@ -117,20 +110,8 @@ export function HabitsTile({ className }: { className?: string }) {
           />
         )}
       </Tile.Content>
-
-      <Tile.Footer>
-        <Input
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") handleAdd();
-          }}
-          placeholder="Новая привычка…"
-          maxLength={80}
-        />
-        <Button onClick={handleAdd} size="icon" aria-label="Добавить привычку">
-          <Plus className="h-4 w-4" />
-        </Button>
+      <Tile.Footer className="flex-col items-stretch gap-2">
+        <HabitsStats date={date} />
       </Tile.Footer>
     </Tile>
   );
