@@ -1,5 +1,5 @@
 import { useAtomValue, useSetAtom } from "jotai";
-import { RotateCcw, Sparkles } from "lucide-react";
+import { Galaxy, RotateCcw } from "lucide-react";
 import { Tile } from "@/features/dashboard/tiles/tile";
 import { usePopup } from "@/services/popup";
 import { selectedDateAtom } from "@/services/profile/store";
@@ -39,7 +39,7 @@ export function TarotTile({ className }: { className?: string }) {
   }
 
   return (
-    <Tile className={className} title="Таро" icon={<Sparkles className="h-4 w-4" />} entertainment>
+    <Tile className={className} title="Таро" icon={<Galaxy className="h-4 w-4" />} entertainment>
       <Tile.Content className="items-center gap-3 text-center">
         <button
           type="button"
@@ -84,8 +84,8 @@ export function TarotTile({ className }: { className?: string }) {
             Сбросить результат
           </Button>
         ) : (
-          <Button onClick={startChoosing} size="sm">
-            <Sparkles />
+          <Button onClick={startChoosing}>
+            <Galaxy />
             Выбрать карту
           </Button>
         )}

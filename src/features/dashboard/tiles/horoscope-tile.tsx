@@ -49,12 +49,14 @@ export function HoroscopeTile({ className }: { className?: string }) {
           <p className="text-sm leading-relaxed text-ink">{data.text}</p>
         )}
       </Tile.Content>
-      <Tile.Footer className="flex flex-col gap-1">
-        <span className="flex items-center justify-center rounded-xl bg-accent-soft text-3xl text-accent">
-          {sign.symbol}
-        </span>
-        <p className="text-sm font-semibold text-ink">{sign.name}</p>
-      </Tile.Footer>
+      {sign && (
+        <Tile.Footer className="flex flex-col gap-1">
+          <span className="flex items-center justify-center rounded-xl bg-accent-soft text-3xl text-accent">
+            {sign.symbol}
+          </span>
+          <p className="text-sm font-semibold text-ink">{sign.name}</p>
+        </Tile.Footer>
+      )}
     </Tile>
   );
 }

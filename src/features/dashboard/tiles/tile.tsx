@@ -1,20 +1,28 @@
-import { Sparkles } from "lucide-react";
-import type { HTMLAttributes, ReactNode } from "react";
+import { Balloon } from "lucide-react";
+import { type HTMLAttributes, type ReactNode, useState } from "react";
 import { cn } from "@/shared/lib/utils";
-import { Badge } from "@/shared/ui/kit";
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/shared/ui/kit";
 import { Text } from "@/shared/ui/text";
 
 export interface TileProps {
   title: string;
   icon?: ReactNode;
   action?: ReactNode;
-  /** Показывает плашку «Развлекательный контент». */
+  /** Показывает шарик-подсказку «Развлекательный контент» (тултип по наведению и клику). */
   entertainment?: boolean;
   className?: string;
   children: ReactNode;
 }
 
 function TileRoot({ title, icon, action, entertainment, className, children }: TileProps) {
+  const [hintOpen, setHintOpen] = useState(false);
+
   return (
     <section
       className={cn("glass flex h-full flex-col rounded-2xl p-5 shadow-card", className)}
@@ -35,10 +43,31 @@ function TileRoot({ title, icon, action, entertainment, className, children }: T
         </div>
         <div className="flex items-center gap-2">
           {entertainment ? (
-            <Badge variant="dashboard-entertainment">
-              <Sparkles />
-              Развлекательный контент
-            </Badge>
+            <Popover
+              open={hintOpen}
+              onOpenChange={(next, details) => {
+                // Клик по шарику не должен гасить подсказку, показанную наведением:
+                // закрываем только явными действиями (Escape, клик вне, уход курсора).
+                if (!next && details.reason === "trigger-press") return;
+                setHintOpen(next);
+              }}
+            >
+              <PopoverTrigger
+                openOnHover
+                delay={120}
+                closeDelay={120}
+                aria-label="Развлекательный контент: что это значит"
+                className="flex size-6 shrink-0 cursor-help items-center justify-center rounded-full border border-border/70 bg-accent-softer text-accent transition-colors hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <Balloon className="size-4" aria-hidden />
+              </PopoverTrigger>
+              <PopoverContent side="bottom" align="end" sideOffset={8} className="w-64 gap-1 p-3">
+                <PopoverTitle className="text-xs">Развлекательный контент</PopoverTitle>
+                <PopoverDescription className="text-xs leading-snug text-ink-muted">
+                  Не предсказание и не факт — для настроения.
+                </PopoverDescription>
+              </PopoverContent>
+            </Popover>
           ) : null}
           {action}
         </div>

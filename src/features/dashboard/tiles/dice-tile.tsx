@@ -64,12 +64,6 @@ export function DiceTile({ className }: { className?: string }) {
           <Empty
             icon={<Dices className="h-6 w-6" />}
             title="Бросьте кубик, чтобы получить напутствие на день"
-            action={
-              <Button onClick={roll} disabled={rolling}>
-                <Dices className="h-4 w-4" />
-                {rolling ? "Бросаем…" : "Бросить кубик"}
-              </Button>
-            }
           />
         )}
 
@@ -82,8 +76,8 @@ export function DiceTile({ className }: { className?: string }) {
         ) : null}
       </Tile.Content>
 
-      {result && !rolling ? (
-        <Tile.Footer>
+      <Tile.Footer>
+        {result && !rolling ? (
           <Button
             variant="ghost"
             size="sm"
@@ -101,8 +95,13 @@ export function DiceTile({ className }: { className?: string }) {
             <RotateCcw className="h-3.5 w-3.5" />
             Сбросить результат
           </Button>
-        </Tile.Footer>
-      ) : null}
+        ) : (
+          <Button onClick={roll} disabled={rolling}>
+            <Dices className="h-4 w-4" />
+            {rolling ? "Бросаем…" : "Бросить кубик"}
+          </Button>
+        )}
+      </Tile.Footer>
     </Tile>
   );
 }
