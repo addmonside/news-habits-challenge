@@ -67,6 +67,8 @@ function fetchProxy(): Plugin {
 }
 
 export default defineConfig({
+  // Для GitHub Pages сборка идёт в подпапку: VITE_BASE=/news-habits-challenge/
+  base: process.env.VITE_BASE || "/",
   plugins: [react(), tailwindcss(), fetchProxy()],
   resolve: {
     alias: {

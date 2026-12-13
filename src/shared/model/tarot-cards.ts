@@ -151,5 +151,5 @@ export function getTarotCard(id: string): TarotCard | undefined {
 
 /** Путь к SVG-изображению карты (public/tarot/*.svg). */
 export function tarotImagePath(id: string): string {
-  return `/tarot/${id}.svg`;
+  return `${import.meta.env.BASE_URL}tarot/${id}.svg`;
 }

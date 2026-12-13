@@ -1,10 +1,16 @@
 /**
- * HTTP-клиент для внешних источников. Идёт через встроенный прокси
- * `/api/fetch` (см. vite.config.ts), который обходит CORS и декодирует
- * нестандартные кодировки (koi8-r и др.).
+ * HTTP-клиент для внешних источников.
+ *
+ * - dev/preview: встроенный прокси `/api/fetch` (см. vite.config.ts) — обходит
+ *   CORS и декодирует нестандартные кодировки (koi8-r и др.) на сервере.
+ * - production (GitHub Pages): браузер ходит через внешний CORS-прокси из
+ *   `VITE_CORS_PROXY` (шаблон с `{url}`), а кодировку декодирует сам через
+ *   TextDecoder — так же поддерживается koi8-r.
  */
 
-const PROXY_ENDPOINT = "/api/fetch";
+const DEV_PROXY_ENDPOINT = "/api/fetch";
+const DEFAULT_PROXY_TEMPLATE = "https://api.allorigins.win/raw?url={url}";
+const REQUEST_TIMEOUT_MS = 15_000;
 
 export class FetchError extends Error {
   constructor(message: string) {
@@ -13,19 +19,34 @@ export class FetchError extends Error {
   }
 }
 
+function proxyEndpoint(url: string): string {
+  const template = (import.meta.env.VITE_CORS_PROXY as string | undefined)?.trim();
+  return (template || DEFAULT_PROXY_TEMPLATE).replace("{url}", encodeURIComponent(url));
+}
+
 export async function fetchText(url: string, encoding = "utf-8"): Promise<string> {
-  const params = new URLSearchParams({ url, encoding });
-  const response = await fetch(`${PROXY_ENDPOINT}?${params.toString()}`);
+  const signal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  const response = import.meta.env.DEV
+    ? await fetch(`${DEV_PROXY_ENDPOINT}?${new URLSearchParams({ url, encoding }).toString()}`, {
+        signal,
+      })
+    : await fetch(proxyEndpoint(url), { signal });
 
   if (!response.ok) {
     throw new FetchError(`Источник недоступен (HTTP ${response.status})`);
   }
 
-  const contentType = response.headers.get("content-type") ?? "";
-  if (contentType.includes("application/json")) {
-    const body = (await response.json()) as { error?: string };
-    throw new FetchError(body.error ?? "Источник недоступен");
+  // В dev прокси уже отдаёт UTF-8, в production декодируем байты на клиенте.
+  if (import.meta.env.DEV) {
+    return response.text();
   }
 
-  return response.text();
+  let decoder: TextDecoder;
+  try {
+    decoder = new TextDecoder(encoding);
+  } catch {
+    throw new FetchError(`Неподдерживаемая кодировка: ${encoding}`);
+  }
+
+  return decoder.decode(await response.arrayBuffer());
 }

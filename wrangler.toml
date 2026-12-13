@@ -1,0 +1,8 @@
+name = "news-habits-proxy"
+main = "worker/index.ts"
+compatibility_date = "2025-12-01"
+workers_dev = true
+
+# Дополнительные хосты источников (кроме списка по умолчанию в worker/index.ts):
+# [vars]
+# ALLOWED_HOSTS = "example.com,www.example.org"

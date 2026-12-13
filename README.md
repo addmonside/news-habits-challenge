@@ -205,16 +205,64 @@
 Файл `.env` в корне (шаблон — `.env.example`), все переменные с префиксом `VITE_`
 попадают в клиентский бандл.
 
-| Переменная              | По умолчанию | Назначение                                                                                      |
-| ----------------------- | ------------ | ----------------------------------------------------------------------------------------------- |
-| `VITE_CORS_PROXY`       | —            | Внешний CORS-прокси для статического деплоя (по умолчанию используется встроенный `/api/fetch`) |
-| `VITE_DEVTOOLS_ENABLED` | `false`      | `true` — показывать панель TanStack Query Devtools                                              |
+| Переменная                   | По умолчанию                               | Назначение                                                             |
+| ---------------------------- | ------------------------------------------ | ---------------------------------------------------------------------- |
+| `VITE_NEWS_SOURCES`          | —                                          | JSON-массив RSS-источников новостей (`id`, `label`, `url`, `encoding`) |
+| `VITE_HOROSCOPE_RSS_URL`     | —                                          | Шаблон URL ленты гороскопа, `{latin}` — имя знака                      |
+| `VITE_HOROSCOPE_ARCHIVE_URL` | —                                          | Шаблон годового архива выпусков, `{latin}` и `{year}`                  |
+| `VITE_HOROSCOPE_ENCODING`    | `koi8-r`                                   | Кодировка ответа источника гороскопа                                   |
+| `VITE_CORS_PROXY`            | `https://api.allorigins.win/raw?url={url}` | Внешний CORS-прокси для продакшена (`{url}` — адрес источника)         |
+| `VITE_DEVTOOLS_ENABLED`      | `false`                                    | `true` — показывать панель TanStack Query Devtools                     |
 
-Новости и гороскоп загружаются из реальных RSS-источников (список — в
-`src/shared/model/news-sources.ts`) через встроенный прокси `/api/fetch` —
-ключи API не требуются.
+Пример списка новостей (`.env`):
+
+```dotenv
+VITE_NEWS_SOURCES=[{"id":"habr","label":"Хабр","url":"https://habr.com/ru/rss/articles/all/?fl=ru"},{"id":"tass","label":"ТАСС","url":"https://tass.ru/rss/v2.xml"}]
+```
+
+Новости и гороскоп загружаются из реальных RSS-источников и валидируются Zod
+(`src/shared/model/env.ts`). Если переменная не задана или содержит ошибку —
+приложение не падает, а плитка показывает состояние ошибки («Источник новостей
+недоступен»), вымышленные новости не подставляются.
+
+В dev/preview запросы идут через встроенный прокси `/api/fetch`, поэтому
+`VITE_CORS_PROXY` нужен только для статического деплоя. Значения `VITE_*`
+публичны — секретов в них быть не должно.
 
 Файл `.env` не коммитится — в репозитории лежит только `.env.example` без секретов.
+
+---
+
+## Деплой на GitHub Pages
+
+Сайт: **https://addmonside.github.io/news-habits-challenge/** (репозиторий
+`addmonside/news-habits-challenge`, ветка `main`).
+
+- Сборка и публикация — GitHub Actions (`.github/workflows/deploy.yml`): lint,
+  тесты, `vite build` с `VITE_BASE=/news-habits-challenge/`, затем
+  `actions/deploy-pages`. Ручной запуск — вкладка Actions → Deploy to GitHub Pages.
+- Значения `VITE_*` для сборки берутся из **repository variables** (Settings →
+  Secrets and variables → Actions → Variables): `VITE_NEWS_SOURCES`,
+  `VITE_HOROSCOPE_RSS_URL`, `VITE_HOROSCOPE_ARCHIVE_URL`,
+  `VITE_HOROSCOPE_ENCODING`, `VITE_CORS_PROXY`. Если обязательные переменные не
+  заданы, workflow падает до деплоя.
+- SPA-фолбэк: `dist/index.html` копируется в `dist/404.html`.
+- На статическом хостинге нет своего прокси, поэтому новости и гороскоп идут
+  через CORS-прокси `worker/index.ts`, развёрнутый как Cloudflare Worker
+  (`VITE_CORS_PROXY` в repository variables). При его недоступности плитки
+  показывают ошибку — это ожидаемое поведение, а не выдуманный контент.
+- Worker отдаёт только хосты из allowlist (`worker/index.ts`, `ALLOWED_HOSTS` в
+  `wrangler.toml`). Добавили новый источник в `VITE_NEWS_SOURCES` — добавьте его
+  домен в worker и передеплойте.
+
+```bash
+bunx wrangler login          # один раз
+bunx wrangler deploy         # выведет URL воркера
+```
+
+Затем положите URL в repository variable: `VITE_CORS_PROXY=https://<worker>/?url={url}`.
+
+- Локальная проверка продакшен-сборки: `VITE_BASE=/ VITE_CORS_PROXY=... bun run build && bun run preview`.
 
 ---
 

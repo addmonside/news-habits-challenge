@@ -1,0 +1,85 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Проверка обязательных repository variables
+        env:
+          NEWS_SOURCES: ${{ vars.VITE_NEWS_SOURCES }}
+          HOROSCOPE_RSS_URL: ${{ vars.VITE_HOROSCOPE_RSS_URL }}
+          HOROSCOPE_ARCHIVE_URL: ${{ vars.VITE_HOROSCOPE_ARCHIVE_URL }}
+          CORS_PROXY: ${{ vars.VITE_CORS_PROXY }}
+        run: |
+          missing=""
+          [ -n "$NEWS_SOURCES" ] || missing="$missing VITE_NEWS_SOURCES"
+          [ -n "$HOROSCOPE_RSS_URL" ] || missing="$missing VITE_HOROSCOPE_RSS_URL"
+          [ -n "$HOROSCOPE_ARCHIVE_URL" ] || missing="$missing VITE_HOROSCOPE_ARCHIVE_URL"
+          [ -n "$CORS_PROXY" ] || missing="$missing VITE_CORS_PROXY"
+          if [ -n "$missing" ]; then
+            echo "::error::Не заданы repository variables:$missing (Settings → Secrets and variables → Actions → Variables)"
+            exit 1
+          fi
+
+      - name: Записать .env из repository variables
+        env:
+          NEWS_SOURCES: ${{ vars.VITE_NEWS_SOURCES }}
+          HOROSCOPE_RSS_URL: ${{ vars.VITE_HOROSCOPE_RSS_URL }}
+          HOROSCOPE_ARCHIVE_URL: ${{ vars.VITE_HOROSCOPE_ARCHIVE_URL }}
+          HOROSCOPE_ENCODING: ${{ vars.VITE_HOROSCOPE_ENCODING }}
+          CORS_PROXY: ${{ vars.VITE_CORS_PROXY }}
+        run: |
+          {
+            printf 'VITE_NEWS_SOURCES=%s\n' "$NEWS_SOURCES"
+            printf 'VITE_HOROSCOPE_RSS_URL=%s\n' "$HOROSCOPE_RSS_URL"
+            printf 'VITE_HOROSCOPE_ARCHIVE_URL=%s\n' "$HOROSCOPE_ARCHIVE_URL"
+            printf 'VITE_HOROSCOPE_ENCODING=%s\n' "${HOROSCOPE_ENCODING:-koi8-r}"
+            printf 'VITE_CORS_PROXY=%s\n' "$CORS_PROXY"
+          } > .env
+
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run test
+
+      - name: Сборка
+        env:
+          VITE_BASE: /news-habits-challenge/
+        run: bun run build
+
+      - name: SPA-фолбэк для 404
+        run: cp dist/index.html dist/404.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
