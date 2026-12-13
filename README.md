@@ -261,6 +261,7 @@ bunx wrangler deploy         # выведет URL воркера
 ```
 
 Затем положите URL в repository variable: `VITE_CORS_PROXY=https://<worker>/?url={url}`.
+Действующий воркер: `https://news-habits-proxy.calendar-news-habits.workers.dev/?url={url}`.
 
 - Локальная проверка продакшен-сборки: `VITE_BASE=/ VITE_CORS_PROXY=... bun run build && bun run preview`.
 
