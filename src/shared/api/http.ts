@@ -9,7 +9,6 @@
  */
 
 const DEV_PROXY_ENDPOINT = "/api/fetch";
-const DEFAULT_PROXY_TEMPLATE = "https://api.allorigins.win/raw?url={url}";
 const REQUEST_TIMEOUT_MS = 15_000;
 
 export class FetchError extends Error {
@@ -21,7 +20,10 @@ export class FetchError extends Error {
 
 function proxyEndpoint(url: string): string {
   const template = (import.meta.env.VITE_CORS_PROXY as string | undefined)?.trim();
-  return (template || DEFAULT_PROXY_TEMPLATE).replace("{url}", encodeURIComponent(url));
+  if (!template) {
+    throw new FetchError("Не настроен CORS-прокси (VITE_CORS_PROXY)");
+  }
+  return template.replace("{url}", encodeURIComponent(url));
 }
 
 export async function fetchText(url: string, encoding = "utf-8"): Promise<string> {
