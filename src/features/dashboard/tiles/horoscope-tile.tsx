@@ -1,26 +1,14 @@
-import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 import { MoonStar } from "lucide-react";
 import { Tile } from "@/features/dashboard/tiles/tile";
-import { zodiacSignFromDateKey } from "@/services/horoscope/zodiac";
-import { profileAtom, selectedDateAtom } from "@/services/profile/store";
-import { fetchHoroscope } from "@/shared/api/horoscope";
+import { useHoroscope, zodiacSignAtom } from "@/services/horoscope";
 import { Empty, Skeleton } from "@/shared/ui/kit";
 
 const SILENCE = "Звёзды молчат: эту информацию предпочли скрыть от вас.";
 
 export function HoroscopeTile({ className }: { className?: string }) {
-  const profile = useAtomValue(profileAtom);
-  const selectedDate = useAtomValue(selectedDateAtom);
-  const birthDate = profile?.birthDate ?? null;
-  const sign = birthDate ? zodiacSignFromDateKey(birthDate) : null;
-
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ["horoscope", sign?.id ?? "none", selectedDate],
-    queryFn: async () => (sign ? fetchHoroscope(sign.id, selectedDate) : null),
-    enabled: sign !== null,
-    staleTime: 1000 * 60 * 60,
-  });
+  const sign = useAtomValue(zodiacSignAtom);
+  const { data, isLoading, isError } = useHoroscope();
 
   return (
     <Tile

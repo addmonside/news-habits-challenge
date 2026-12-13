@@ -1,6 +1,6 @@
 import { createStore } from "jotai";
 import { beforeEach, describe, expect, it } from "vitest";
-import { profileAtom, selectedDateAtom } from "./store";
+import { birthDateAtom, profileAtom, selectedDateAtom } from "./store";
 
 beforeEach(() => {
   localStorage.clear();
@@ -24,5 +24,13 @@ describe("profile store (jotai atomWithStorage)", () => {
     expect(store.get(profileAtom)?.name).toBe("Анна");
     expect(localStorage.getItem("profile")).toContain("Анна");
     expect(sessionStorage.getItem("profile")).toBeNull();
+  });
+
+  it("читает дату рождения через birthDateAtom", () => {
+    const store = createStore();
+    expect(store.get(birthDateAtom)).toBeNull();
+
+    store.set(profileAtom, { name: "Анна", birthDate: "1995-07-25", interests: ["science"] });
+    expect(store.get(birthDateAtom)).toBe("1995-07-25");
   });
 });
