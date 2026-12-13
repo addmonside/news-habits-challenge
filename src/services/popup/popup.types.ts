@@ -32,6 +32,19 @@ export interface PopupParamsMap {
         pickedCard: TarotCard;
         onPick?: undefined;
       };
+  /**
+   * Либо новая игра (результат сохраняется хуком в момент завершения),
+   * либо просмотр уже сохранённого броска без повторной записи.
+   */
+  "dice-game":
+    | {
+        onRoll: (value: number) => void;
+        value?: undefined;
+      }
+    | {
+        value: number;
+        onRoll?: undefined;
+      };
   confirm: ConfirmPopupParams;
 }
 

@@ -1,104 +1,55 @@
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtomValue } from "jotai";
 import { Dices, RotateCcw } from "lucide-react";
-import { useState } from "react";
 import { Tile } from "@/features/dashboard/tiles/tile";
-import { diceAtom, resetDiceAtom, rollDiceAtom } from "@/services/dice/store";
-import { usePopup } from "@/services/popup";
+import { DiceFace } from "@/services/dice/dice-face";
+import { useDice } from "@/services/dice/use-dice";
 import { selectedDateAtom } from "@/services/profile/store";
-import { DICE_SIDES, diceMessage } from "@/shared/model/dice";
-import { Button, Empty } from "@/shared/ui/kit";
+import { diceMessage } from "@/shared/model/dice";
+import { Button } from "@/shared/ui/kit";
+import { Text } from "@/shared/ui/text";
 
 export function DiceTile({ className }: { className?: string }) {
   const date = useAtomValue(selectedDateAtom);
-  const dice = useAtomValue(diceAtom);
-  const rollDice = useSetAtom(rollDiceAtom);
-  const resetDice = useSetAtom(resetDiceAtom);
-  const { openPopup } = usePopup("confirm");
-  const result = dice[date];
-
-  const [rolling, setRolling] = useState(false);
-  const [displayValue, setDisplayValue] = useState<number | null>(null);
-
-  function roll() {
-    if (rolling) return;
-    const value = 1 + Math.floor(Math.random() * DICE_SIDES);
-    setRolling(true);
-    const start = Date.now();
-
-    const tick = () => {
-      const elapsed = Date.now() - start;
-      if (elapsed < 900) {
-        setDisplayValue(1 + Math.floor(Math.random() * DICE_SIDES));
-        requestAnimationFrame(tick);
-      } else {
-        setDisplayValue(null);
-        setRolling(false);
-        rollDice({ date, value });
-      }
-    };
-    tick();
-  }
-
-  function handleReset() {
-    resetDice(date);
-  }
+  const { existing, openDialog, resetWithConfirm } = useDice(date);
 
   return (
     <Tile className={className} title="Кубик" icon={<Dices className="h-4 w-4" />} entertainment>
       <Tile.Content className="items-center gap-3 text-center">
-        {result && !rolling ? (
-          <>
-            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-linear-to-br from-accent to-accent-hover text-4xl font-bold text-white shadow-pop">
-              {result.value}
-            </div>
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-ink-subtle">
-                Напутствие на день
-              </p>
-              <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-ink">
-                {diceMessage(result.value)}
-              </p>
-            </div>
-          </>
-        ) : (
-          <Empty
-            icon={<Dices className="h-6 w-6" />}
-            title="Бросьте кубик, чтобы получить напутствие на день"
-          />
-        )}
+        <button
+          type="button"
+          onClick={openDialog}
+          className="rounded-[24%] transition-transform hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+          aria-label={existing ? "Открыть результат броска" : "Бросить кубик"}
+        >
+          <DiceFace value={existing?.value} className="h-20 w-20" />
+        </button>
 
-        {rolling ? (
-          <div className="flex justify-center">
-            <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-2xl bg-accent text-3xl font-bold text-white">
-              {displayValue}
-            </div>
+        {existing ? (
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-ink-subtle">
+              Напутствие на день
+            </p>
+            <Text variant="muted" size="sm" className="mx-auto mt-1 max-w-xs leading-relaxed">
+              {diceMessage(existing.value)}
+            </Text>
           </div>
-        ) : null}
+        ) : (
+          <Text variant="muted" size="sm" className="mx-auto max-w-xs leading-relaxed">
+            Бросьте кубик, чтобы получить напутствие на день
+          </Text>
+        )}
       </Tile.Content>
 
       <Tile.Footer>
-        {result && !rolling ? (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() =>
-              openPopup({
-                title: "Сбросить результат?",
-                description:
-                  "Результат броска на выбранный день будет удалён. Действие можно повторить.",
-                confirmLabel: "Сбросить",
-                destructive: true,
-                onConfirm: handleReset,
-              })
-            }
-          >
+        {existing ? (
+          <Button variant="ghost" size="sm" onClick={resetWithConfirm}>
             <RotateCcw />
             Сбросить результат
           </Button>
         ) : (
-          <Button onClick={roll} disabled={rolling}>
+          <Button onClick={openDialog}>
             <Dices />
-            {rolling ? "Бросаем…" : "Бросить кубик"}
+            Бросить кубик
           </Button>
         )}
       </Tile.Footer>

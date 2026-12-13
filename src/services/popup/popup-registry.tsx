@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { DiceGameDialog } from "@/services/dice/dice-game-dialog";
 import { NewsAdaptationDialog } from "@/services/news/news-adaptation/adaptation-dialog";
 import { ProfileDialog } from "@/services/profile/profile-dialog";
 import { TarotChoiceDialog } from "@/services/tarot/tarot-choice-dialog";
@@ -25,5 +26,11 @@ export const POPUP_REGISTRY: PopupRegistry = {
       onClose={onClose}
     />
   ),
+  "dice-game": ({ params, onClose }) =>
+    params.value === undefined ? (
+      <DiceGameDialog onRoll={params.onRoll} onClose={onClose} />
+    ) : (
+      <DiceGameDialog value={params.value} onClose={onClose} />
+    ),
   confirm: ({ params, onClose }) => <ConfirmPopup {...params} onClose={onClose} />,
 };
