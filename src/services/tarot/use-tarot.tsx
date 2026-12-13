@@ -33,7 +33,7 @@ export function useTarot(date: string) {
     [date, tarot],
   );
 
-  const resetWithConfitm = useCallback(
+  const resetWithConfirm = useCallback(
     () =>
       openConfirm({
         title: "Сбросить результат?",
@@ -56,7 +56,7 @@ export function useTarot(date: string) {
   );
 
   return {
-    resetWithConfitm,
+    resetWithConfirm,
     existing,
     openDialog,
   };

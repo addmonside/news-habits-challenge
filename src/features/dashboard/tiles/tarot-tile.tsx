@@ -9,7 +9,7 @@ import { Text } from "@/shared/ui/text";
 
 export function TarotTile({ className }: { className?: string }) {
   const date = useAtomValue(selectedDateAtom);
-  const { existing, openDialog, resetWithConfitm } = useTarot(date);
+  const { existing, openDialog, resetWithConfirm } = useTarot(date);
 
   return (
     <Tile className={className} title="Таро" icon={<Galaxy className="h-4 w-4" />} entertainment>
@@ -39,7 +39,7 @@ export function TarotTile({ className }: { className?: string }) {
       </Tile.Content>
       <Tile.Footer>
         {existing ? (
-          <Button variant="ghost" size="sm" onClick={resetWithConfitm}>
+          <Button variant="ghost" size="sm" onClick={resetWithConfirm}>
             <RotateCcw />
             Сбросить результат
           </Button>
