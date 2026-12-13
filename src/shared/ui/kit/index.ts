@@ -10,6 +10,7 @@ export {
   CardHeader,
   CardTitle,
 } from "./card";
+export { Checkbox, type CheckboxProps, checkboxVariants } from "./checkbox";
 export { Dialog, type DialogProps } from "./dialog";
 export { Empty, type EmptyProps } from "./empty";
 export { Input } from "./input";

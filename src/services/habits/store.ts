@@ -24,6 +24,14 @@ export const addHabitAtom = atom(null, (get, set, title: string) => {
   set(habitsAtom, (prev) => [...prev, habit]);
 });
 
+export const renameHabitAtom = atom(null, (_get, set, payload: { id: string; title: string }) => {
+  const title = payload.title.trim();
+  if (!title) return;
+  set(habitsAtom, (prev) =>
+    prev.map((habit) => (habit.id === payload.id ? { ...habit, title } : habit)),
+  );
+});
+
 export const removeHabitAtom = atom(null, (_get, set, id: string) => {
   set(habitsAtom, (prev) => prev.filter((habit) => habit.id !== id));
   set(completionsAtom, (prev) => {

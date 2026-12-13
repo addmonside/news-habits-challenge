@@ -43,7 +43,11 @@ function PageLayoutHeader({
       <Text as="h1" variant="page-title">
         {title}
       </Text>
-      {description && <Text variant="page-description">{description}</Text>}
+      {description && (
+        <Text variant="muted" size="sm" className="mt-1">
+          {description}
+        </Text>
+      )}
     </header>
   );
 }
