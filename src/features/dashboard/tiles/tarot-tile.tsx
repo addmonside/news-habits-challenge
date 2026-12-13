@@ -18,7 +18,7 @@ export function TarotTile({ className }: { className?: string }) {
           type="button"
           onClick={openDialog}
           className="group w-40 rounded-xl transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
-          aria-label={existing ? "Увеличить карту" : "Выбрать карту"}
+          aria-label={existing ? "Открыть карту" : "Выбрать карту"}
         >
           <div className="aspect-3/5 w-40">
             <TarotCardFace card={existing} faceUp={Boolean(existing)} />

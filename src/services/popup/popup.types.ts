@@ -13,18 +13,25 @@ export interface ConfirmPopupParams {
 /**
  * Карта «название попапа → параметры openPopup».
  * Название — единственный источник типизации: usePopup("profile") не примет аргументы,
- * а usePopup("tarot-card") потребует передать карту.
- */
+ * а usePopup("tarot-choice") потребует передать колоду и обработчик. */
 export interface PopupParamsMap {
   profile: undefined;
   "news-adaptation": undefined;
-  "tarot-choice": {
-    cards: TarotCard[];
-    onPick: (cardId: string) => void;
-  };
-  "tarot-card": {
-    card: TarotCard;
-  };
+  /**
+   * Либо игровой сценарий (выбор карты и сохранение по «Готово»),
+   * либо просмотр уже выбранной карты сразу на последней стадии.
+   */
+  "tarot-choice":
+    | {
+        cards: TarotCard[];
+        onPick: (cardId: string) => void;
+        pickedCard?: undefined;
+      }
+    | {
+        cards: TarotCard[];
+        pickedCard: TarotCard;
+        onPick?: undefined;
+      };
   confirm: ConfirmPopupParams;
 }
 

@@ -9,6 +9,7 @@ import {
   TAROT_CHOICE_TIMINGS,
   type TarotChoiceStage,
   tarotChoiceReducer,
+  tarotChoiceStateForCard,
 } from "./tarot-choice-stages";
 
 /** Дополнительные CSS-переменные нужны для анимаций раскладки. */
@@ -60,30 +61,42 @@ function getCaption(
   }
 }
 
-/** Полноэкранный выбор карты: колода → тасование → три карты → карта в центре. */
+/**
+ * Полноэкранный выбор карты: колода → тасование → три карты → карта в центре.
+ * Если передана `pickedCard`, диалог открывается сразу на последней стадии —
+ * так карта дня открывается из плитки.
+ */
 export function TarotChoiceDialog({
   cards,
+  pickedCard: pickedCardParam,
   onPick,
   onClose,
 }: {
   cards: TarotCard[];
-  onPick: (cardId: string) => void;
+  /** Уже выбранная карта: показываем финал без колоды и без повторного сохранения. */
+  pickedCard?: TarotCard;
+  onPick?: (cardId: string) => void;
   onClose: () => void;
 }) {
-  const [state, dispatch] = useReducer(tarotChoiceReducer, initialTarotChoiceState);
-  const [revealed, setRevealed] = useState(false);
+  const [state, dispatch] = useReducer(tarotChoiceReducer, pickedCardParam, (card) =>
+    card ? tarotChoiceStateForCard(card.id) : initialTarotChoiceState,
+  );
+  const [revealed, setRevealed] = useState(Boolean(pickedCardParam));
   const reducedMotion = useReducedMotion();
   const footerRef = useRef<HTMLDivElement>(null);
 
   const stage = state.stage;
   const pickedCard = state.pickedCardId
-    ? cards.find((card) => card.id === state.pickedCardId)
+    ? (cards.find((card) => card.id === state.pickedCardId) ?? pickedCardParam)
     : undefined;
-  const pickedIndex = pickedCard ? cards.indexOf(pickedCard) : -1;
+  const pickedIndex = pickedCard ? cards.findIndex((card) => card.id === pickedCard.id) : -1;
   const caption = getCaption(stage, pickedCard, revealed);
 
   // Автоматические этапы: тасование и выдача длятся ровно столько, сколько анимации.
   useEffect(() => {
+    // Карта уже открыта (просмотр финала) — разворачивать её не нужно.
+    if (stage === "picked" && revealed) return;
+
     const delays: Partial<Record<TarotChoiceStage, number>> = {
       shuffling: TAROT_CHOICE_TIMINGS.shuffle,
       dealing: TAROT_CHOICE_TIMINGS.deal,
@@ -100,7 +113,7 @@ export function TarotChoiceDialog({
     }, delay);
 
     return () => window.clearTimeout(id);
-  }, [stage, reducedMotion]);
+  }, [stage, revealed, reducedMotion]);
 
   // После открытия карты уводим фокус на «Готово»: карты к этому моменту недоступны.
   useEffect(() => {
@@ -118,7 +131,8 @@ export function TarotChoiceDialog({
 
   function handleConfirm() {
     if (!state.pickedCardId) return;
-    onPick(state.pickedCardId);
+    // Просмотр уже сохранённой карты: onPick не передан, повторной записи нет.
+    onPick?.(state.pickedCardId);
     onClose();
   }
 

@@ -4,6 +4,7 @@ import {
   type TarotChoiceAction,
   type TarotChoiceState,
   tarotChoiceReducer,
+  tarotChoiceStateForCard,
 } from "./tarot-choice-stages";
 
 function run(actions: TarotChoiceAction[]): TarotChoiceState {
@@ -57,5 +58,14 @@ describe("tarotChoiceReducer", () => {
   it("не перескакивает этапы без соответствующих событий", () => {
     expect(run([{ type: "shuffle-end" }])).toEqual(initialTarotChoiceState);
     expect(run([{ type: "deal-end" }])).toEqual(initialTarotChoiceState);
+  });
+
+  it("стартует с последней стадии, если карта уже выбрана", () => {
+    const state = tarotChoiceStateForCard("sun");
+
+    expect(state).toEqual({ stage: "picked", pickedCardId: "sun" });
+
+    // Второй выбор в режиме просмотра ничего не меняет.
+    expect(tarotChoiceReducer(state, { type: "pick", cardId: "moon" })).toEqual(state);
   });
 });

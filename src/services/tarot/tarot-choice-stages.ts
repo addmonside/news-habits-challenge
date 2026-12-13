@@ -27,6 +27,14 @@ export const initialTarotChoiceState: TarotChoiceState = {
 };
 
 /**
+ * Стартовое состояние для уже выбранной карты: диалог открывается сразу
+ * на последней стадии, без колоды и тасования.
+ */
+export function tarotChoiceStateForCard(cardId: string): TarotChoiceState {
+  return { stage: "picked", pickedCardId: cardId };
+}
+
+/**
  * Машина состояний сцены: колода → тасование → выдача → выбор → выбранная карта.
  * Каждый этап принимает только «своё» действие, поэтому повторные клики
  * и клики не по этапу ничего не меняют.

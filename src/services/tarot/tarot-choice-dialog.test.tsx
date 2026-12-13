@@ -69,4 +69,26 @@ describe("TarotChoiceDialog", () => {
     expect(onClose).toHaveBeenCalled();
     expect(onPick).not.toHaveBeenCalled();
   });
+
+  it("открывает уже выбранную карту сразу на последней стадии", () => {
+    const onClose = vi.fn();
+    render(<TarotChoiceDialog cards={cards} pickedCard={cards[1]} onClose={onClose} />);
+
+    // Финал виден сразу, без таймеров и без повторного выбора.
+    expect(screen.getByText(cards[1].name)).toBeInTheDocument();
+    expect(screen.getByText(cards[1].description)).toBeInTheDocument();
+    expect(screen.getByText("Развлекательный контент")).toBeInTheDocument();
+    expect(
+      screen.queryByText("Выберите карту, чтобы узнать, что вас ждёт."),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText("Открываем карту…")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Перемешать колоду и вытянуть три карты" }),
+    ).not.toBeInTheDocument();
+
+    // «Готово» просто закрывает диалог: карта уже сохранена за этот день.
+    fireEvent.click(screen.getByRole("button", { name: "Готово" }));
+
+    expect(onClose).toHaveBeenCalled();
+  });
 });

@@ -1,5 +1,5 @@
+import { cn } from "cn";
 import type { ComponentProps } from "react";
-import { cn } from "../../lib/utils";
 
 export function MaxWidthContainer<T extends React.ElementType = "div">({
   className,
