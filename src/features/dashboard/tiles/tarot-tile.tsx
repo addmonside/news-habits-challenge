@@ -17,7 +17,7 @@ function pickRandom(count: number): TarotCard[] {
   return arr.slice(0, count);
 }
 
-export function TarotTile() {
+export function TarotTile({ className }: { className?: string }) {
   const date = useAtomValue(selectedDateAtom);
   const tarot = useAtomValue(tarotAtom);
   const drawTarot = useSetAtom(drawTarotAtom);
@@ -39,8 +39,8 @@ export function TarotTile() {
   }
 
   return (
-    <Tile title="Таро" icon={<Sparkles className="h-4 w-4" />} entertainment>
-      <div className="flex flex-col items-center gap-3 text-center">
+    <Tile className={className} title="Таро" icon={<Sparkles className="h-4 w-4" />} entertainment>
+      <Tile.Content className="items-center gap-3 text-center">
         <button
           type="button"
           onClick={existing ? () => openCard({ card: existing }) : startChoosing}
@@ -52,42 +52,44 @@ export function TarotTile() {
           </div>
         </button>
         {existing ? (
-          <>
-            <div>
-              <p className="font-semibold text-ink">{existing.name}</p>
-              <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-ink-muted">
-                {existing.description}
-              </p>
-            </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() =>
-                openConfirm({
-                  title: "Сбросить результат?",
-                  description: "Выбранная карта на этот день будет удалена. Можно вытянуть новую.",
-                  confirmLabel: "Сбросить",
-                  destructive: true,
-                  onConfirm: handleReset,
-                })
-              }
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Сбросить результат
-            </Button>
-          </>
-        ) : (
-          <>
-            <p className="mx-auto max-w-xs text-sm leading-relaxed text-ink-muted">
-              Выберите карту, чтобы узнать, что вас ждёт
+          <div>
+            <p className="font-semibold text-ink">{existing.name}</p>
+            <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-ink-muted">
+              {existing.description}
             </p>
-            <Button onClick={startChoosing} size="sm">
-              <Sparkles />
-              Выбрать карту
-            </Button>
-          </>
+          </div>
+        ) : (
+          <p className="mx-auto max-w-xs text-sm leading-relaxed text-ink-muted">
+            Выберите карту, чтобы узнать, что вас ждёт
+          </p>
         )}
-      </div>
+      </Tile.Content>
+
+      <Tile.Footer>
+        {existing ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() =>
+              openConfirm({
+                title: "Сбросить результат?",
+                description: "Выбранная карта на этот день будет удалена. Можно вытянуть новую.",
+                confirmLabel: "Сбросить",
+                destructive: true,
+                onConfirm: handleReset,
+              })
+            }
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Сбросить результат
+          </Button>
+        ) : (
+          <Button onClick={startChoosing} size="sm">
+            <Sparkles />
+            Выбрать карту
+          </Button>
+        )}
+      </Tile.Footer>
     </Tile>
   );
 }

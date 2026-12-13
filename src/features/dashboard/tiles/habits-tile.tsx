@@ -24,7 +24,7 @@ function currentStreak(completions: Record<string, string[]>, endKey: string): n
   return streak;
 }
 
-export function HabitsTile() {
+export function HabitsTile({ className }: { className?: string }) {
   const habits = useAtomValue(habitsAtom);
   const completions = useAtomValue(completionsAtom);
   const date = useAtomValue(selectedDateAtom);
@@ -48,6 +48,7 @@ export function HabitsTile() {
 
   return (
     <Tile
+      className={className}
       title="Привычки"
       icon={<ListChecks className="h-4 w-4" />}
       action={
@@ -59,7 +60,7 @@ export function HabitsTile() {
         ) : null
       }
     >
-      <div className="space-y-4">
+      <Tile.Content className="space-y-4">
         {habits.length > 0 ? (
           <>
             <div className="space-y-1.5">
@@ -115,22 +116,22 @@ export function HabitsTile() {
             description="Добавьте первую привычку, чтобы начать день с заботы о себе."
           />
         )}
+      </Tile.Content>
 
-        <div className="flex gap-2">
-          <Input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") handleAdd();
-            }}
-            placeholder="Новая привычка…"
-            maxLength={80}
-          />
-          <Button onClick={handleAdd} size="icon" aria-label="Добавить привычку">
-            <Plus className="h-4 w-4" />
-          </Button>
-        </div>
-      </div>
+      <Tile.Footer>
+        <Input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") handleAdd();
+          }}
+          placeholder="Новая привычка…"
+          maxLength={80}
+        />
+        <Button onClick={handleAdd} size="icon" aria-label="Добавить привычку">
+          <Plus className="h-4 w-4" />
+        </Button>
+      </Tile.Footer>
     </Tile>
   );
 }

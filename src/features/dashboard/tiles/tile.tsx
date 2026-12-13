@@ -1,5 +1,5 @@
 import { Sparkles } from "lucide-react";
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/kit";
 import { Text } from "@/shared/ui/text";
@@ -14,10 +14,10 @@ export interface TileProps {
   children: ReactNode;
 }
 
-export function Tile({ title, icon, action, entertainment, className, children }: TileProps) {
+function TileRoot({ title, icon, action, entertainment, className, children }: TileProps) {
   return (
     <section
-      className={cn("glass flex flex-col rounded-2xl p-5 shadow-card", className)}
+      className={cn("glass flex h-full flex-col rounded-2xl p-5 shadow-card", className)}
       aria-label={title}
     >
       <header className="mb-4 flex items-center justify-between gap-3">
@@ -43,7 +43,37 @@ export function Tile({ title, icon, action, entertainment, className, children }
           {action}
         </div>
       </header>
-      <div className="flex-1">{children}</div>
+      {children}
     </section>
   );
 }
+
+/** Тело плитки: занимает доступное место, но не выше 440px, иначе скроллится. */
+function TileContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="tile-content"
+      className={cn(
+        "flex min-h-0 max-h-110 flex-1 flex-col justify-center-safe overflow-y-auto",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/** Футер плитки: всегда прижат к нижнему краю плитки. */
+function TileFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="tile-footer"
+      className={cn("mt-auto flex items-center justify-center gap-2 pt-4", className)}
+      {...props}
+    />
+  );
+}
+
+export const Tile = Object.assign(TileRoot, {
+  Content: TileContent,
+  Footer: TileFooter,
+});

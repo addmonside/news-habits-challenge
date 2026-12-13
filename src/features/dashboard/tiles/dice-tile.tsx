@@ -5,11 +5,10 @@ import { Tile } from "@/features/dashboard/tiles/tile";
 import { diceAtom, resetDiceAtom, rollDiceAtom } from "@/services/dice/store";
 import { usePopup } from "@/services/popup";
 import { selectedDateAtom } from "@/services/profile/store";
-import { cn } from "@/shared/lib/utils";
 import { DICE_SIDES, diceMessage } from "@/shared/model/dice";
 import { Button, Empty } from "@/shared/ui/kit";
 
-export function DiceTile() {
+export function DiceTile({ className }: { className?: string }) {
   const date = useAtomValue(selectedDateAtom);
   const dice = useAtomValue(diceAtom);
   const rollDice = useSetAtom(rollDiceAtom);
@@ -45,24 +44,46 @@ export function DiceTile() {
   }
 
   return (
-    <Tile title="Кубик" icon={<Dices className="h-4 w-4" />} entertainment>
+    <Tile className={className} title="Кубик" icon={<Dices className="h-4 w-4" />} entertainment>
+      <Tile.Content className="items-center gap-3 text-center">
+        {result && !rolling ? (
+          <>
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-linear-to-br from-accent to-accent-hover text-4xl font-bold text-white shadow-pop">
+              {result.value}
+            </div>
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-ink-subtle">
+                Напутствие на день
+              </p>
+              <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-ink">
+                {diceMessage(result.value)}
+              </p>
+            </div>
+          </>
+        ) : (
+          <Empty
+            icon={<Dices className="h-6 w-6" />}
+            title="Бросьте кубик, чтобы получить напутствие на день"
+            action={
+              <Button onClick={roll} disabled={rolling}>
+                <Dices className="h-4 w-4" />
+                {rolling ? "Бросаем…" : "Бросить кубик"}
+              </Button>
+            }
+          />
+        )}
+
+        {rolling ? (
+          <div className="flex justify-center">
+            <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-2xl bg-accent text-3xl font-bold text-white">
+              {displayValue}
+            </div>
+          </div>
+        ) : null}
+      </Tile.Content>
+
       {result && !rolling ? (
-        <div className="flex flex-col items-center gap-3 text-center">
-          <div
-            className={cn(
-              "flex h-20 w-20 items-center justify-center rounded-2xl bg-linear-to-br from-accent to-accent-hover text-4xl font-bold text-white shadow-pop",
-            )}
-          >
-            {result.value}
-          </div>
-          <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-ink-subtle">
-              Напутствие на день
-            </p>
-            <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-ink">
-              {diceMessage(result.value)}
-            </p>
-          </div>
+        <Tile.Footer>
           <Button
             variant="ghost"
             size="sm"
@@ -80,26 +101,7 @@ export function DiceTile() {
             <RotateCcw className="h-3.5 w-3.5" />
             Сбросить результат
           </Button>
-        </div>
-      ) : (
-        <Empty
-          icon={<Dices className="h-6 w-6" />}
-          title="Бросьте кубик, чтобы получить напутствие на день"
-          action={
-            <Button onClick={roll} disabled={rolling}>
-              <Dices className="h-4 w-4" />
-              {rolling ? "Бросаем…" : "Бросить кубик"}
-            </Button>
-          }
-        />
-      )}
-
-      {rolling ? (
-        <div className="mt-3 flex justify-center">
-          <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-2xl bg-accent text-3xl font-bold text-white">
-            {displayValue}
-          </div>
-        </div>
+        </Tile.Footer>
       ) : null}
     </Tile>
   );

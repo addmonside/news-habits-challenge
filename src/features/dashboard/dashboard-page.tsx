@@ -6,6 +6,7 @@ import { HoroscopeTile } from "@/features/dashboard/tiles/horoscope-tile";
 import { NewsTile } from "@/features/dashboard/tiles/news-tile";
 import { TarotTile } from "@/features/dashboard/tiles/tarot-tile";
 import { profileAtom } from "@/services/profile/store";
+import { AppLayout } from "@/shared/ui/app-layout";
 import { PageLayout } from "@/shared/ui/page-layout";
 
 function greeting(): string {
@@ -21,31 +22,23 @@ export function DashboardPage() {
   const firstName = profile?.name?.trim().split(/\s+/)[0];
 
   return (
-    <div className="relative min-h-screen">
+    <AppLayout>
       <Header />
-      <PageLayout>
-        <PageLayout.Header
-          title={`${greeting()}\n${firstName ? `, ${firstName}` : ""}`}
-          description="Вот ваш день: привычки, новости по интересам и немного вдохновения."
-        />
-        <PageLayout.Content variant="dashboard">
-          <div className="md:col-span-2 lg:col-span-6">
-            <NewsTile />
-          </div>
-          <div className="md:col-span-1 lg:col-span-4">
-            <HabitsTile />
-          </div>
-          <div className="md:col-span-1 lg:col-span-4">
-            <HoroscopeTile />
-          </div>
-          <div className="lg:col-span-3">
-            <TarotTile />
-          </div>
-          <div className="lg:col-span-3">
-            <DiceTile />
-          </div>
-        </PageLayout.Content>
-      </PageLayout>
-    </div>
+      <AppLayout.Content>
+        <PageLayout>
+          <PageLayout.Header
+            title={`${greeting()}\n${firstName ? `, ${firstName}` : ""}`}
+            description="Вот ваш день: привычки, новости по интересам и немного вдохновения."
+          />
+          <PageLayout.Content variant="dashboard">
+            <NewsTile className="md:col-span-2 lg:col-span-8" />
+            <HabitsTile className="md:col-span-1 lg:col-span-4" />
+            <HoroscopeTile className="md:col-span-1 lg:col-span-4" />
+            <TarotTile className="lg:col-span-4" />
+            <DiceTile className="lg:col-span-4" />
+          </PageLayout.Content>
+        </PageLayout>
+      </AppLayout.Content>
+    </AppLayout>
   );
 }
