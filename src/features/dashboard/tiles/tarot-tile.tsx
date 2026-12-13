@@ -6,7 +6,7 @@ import { selectedDateAtom } from "@/services/profile/store";
 import { drawTarotAtom, resetTarotAtom, tarotAtom } from "@/services/tarot/store";
 import { TarotCardFace } from "@/services/tarot/tarot-card-face";
 import { getTarotCard, TAROT_CARDS, type TarotCard } from "@/shared/model/tarot-cards";
-import { Button, Empty } from "@/shared/ui/kit";
+import { Button } from "@/shared/ui/kit";
 
 function pickRandom(count: number): TarotCard[] {
   const arr = [...TAROT_CARDS];
@@ -40,52 +40,54 @@ export function TarotTile() {
 
   return (
     <Tile title="Таро" icon={<Sparkles className="h-4 w-4" />} entertainment>
-      {existing ? (
-        <div className="flex flex-col items-center gap-3 text-center">
-          <button
-            type="button"
-            onClick={() => openCard({ card: existing })}
-            className="group w-40 transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 rounded-xl"
-            aria-label="Увеличить карту"
-          >
-            <div className="aspect-3/5 w-40">
-              <TarotCardFace card={existing} faceUp />
-            </div>
-          </button>
-          <div>
-            <p className="font-semibold text-ink">{existing.name}</p>
-            <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-ink-muted">
-              {existing.description}
-            </p>
+      <div className="flex flex-col items-center gap-3 text-center">
+        <button
+          type="button"
+          onClick={existing ? () => openCard({ card: existing }) : startChoosing}
+          className="group w-40 rounded-xl transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+          aria-label={existing ? "Увеличить карту" : "Выбрать карту"}
+        >
+          <div className="aspect-3/5 w-40">
+            <TarotCardFace card={existing} faceUp={Boolean(existing)} />
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() =>
-              openConfirm({
-                title: "Сбросить результат?",
-                description: "Выбранная карта на этот день будет удалена. Можно вытянуть новую.",
-                confirmLabel: "Сбросить",
-                destructive: true,
-                onConfirm: handleReset,
-              })
-            }
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            Сбросить результат
-          </Button>
-        </div>
-      ) : (
-        <Empty
-          icon={<Sparkles className="h-6 w-6" />}
-          title="Выберите карту, чтобы узнать, что вас ждёт"
-          action={
+        </button>
+        {existing ? (
+          <>
+            <div>
+              <p className="font-semibold text-ink">{existing.name}</p>
+              <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-ink-muted">
+                {existing.description}
+              </p>
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() =>
+                openConfirm({
+                  title: "Сбросить результат?",
+                  description: "Выбранная карта на этот день будет удалена. Можно вытянуть новую.",
+                  confirmLabel: "Сбросить",
+                  destructive: true,
+                  onConfirm: handleReset,
+                })
+              }
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Сбросить результат
+            </Button>
+          </>
+        ) : (
+          <>
+            <p className="mx-auto max-w-xs text-sm leading-relaxed text-ink-muted">
+              Выберите карту, чтобы узнать, что вас ждёт
+            </p>
             <Button onClick={startChoosing} size="sm">
+              <Sparkles />
               Выбрать карту
             </Button>
-          }
-        />
-      )}
+          </>
+        )}
+      </div>
     </Tile>
   );
 }

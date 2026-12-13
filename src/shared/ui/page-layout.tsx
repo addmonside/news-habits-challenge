@@ -14,7 +14,7 @@ function PageLayoutWrapper({
   return (
     <main
       className={cn(
-        "@container/page-layout grid w-full flex-1 grid-cols-1 relative z-10 max-w-6xl px-4 pb-12 pt-6 sm:px-6 mx-auto",
+        "@container/page-layout grid w-full flex-1 grid-cols-1 relative z-10 px-4 pb-12 pt-6 sm:px-6",
         className,
       )}
       data-slot="page-layout"
