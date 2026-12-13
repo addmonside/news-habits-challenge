@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "cn";
 import type React from "react";
 import type { ComponentProps, ReactNode } from "react";
-import { cn } from "../lib/utils";
 import { Text } from "./text";
 
 function PageLayoutWrapper({
